@@ -8,6 +8,8 @@ import { imageStorage } from '../../features/admin/services/imageStorage';
 import { ProductDetails } from '../../pages/shop/ProductDetails';
 import { getProductById, getProductForEditing, initializeProducts } from '../../services/catalog/productService';
 import { useRecentlyViewedStore } from '../../stores/recentlyViewedStore';
+import { convertUsdToRial } from '../../services/currency';
+import { useLanguageStore } from '../../stores/languageStore';
 
 (globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -79,6 +81,8 @@ it('replaces the default head and removes the canonical when a product is missin
   document.body.append(container);
   const root = createRoot(container);
   initializeProducts([product]);
+  const previousLanguage = useLanguageStore.getState().language;
+  useLanguageStore.setState({ language: 'fa' });
 
   try {
     await act(async () => {
@@ -101,7 +105,23 @@ it('replaces the default head and removes the canonical when a product is missin
     expect(document.head.querySelector('meta[property="og:image"]')?.getAttribute('content'))
       .toBe('https://vyro-shop.ir' + product.images[0]);
     const productData = document.querySelector('script[type="application/ld+json"]');
-    expect(JSON.parse(productData!.textContent!)).toMatchObject({ '@type': 'Product', url: productUrl });
+    expect(JSON.parse(productData!.textContent!)).toMatchObject({
+      '@type': 'Product',
+      url: productUrl,
+      offers: {
+        '@type': 'Offer',
+        url: productUrl,
+        price: convertUsdToRial(product.priceUSD),
+        priceCurrency: 'IRR',
+      },
+    });
+
+    await act(async () => useLanguageStore.setState({ language: 'en' }));
+    const englishData = document.querySelector('script[type="application/ld+json"]');
+    expect(JSON.parse(englishData!.textContent!).offers).toMatchObject({
+      price: product.priceUSD,
+      priceCurrency: 'USD',
+    });
 
     await act(async () => container.querySelector<HTMLAnchorElement>('#missing-product')!.click());
     expect(document.head.querySelector('link[rel="canonical"]')).toBeNull();
@@ -111,6 +131,7 @@ it('replaces the default head and removes the canonical when a product is missin
     await act(async () => root.unmount());
     container.remove();
     fallback.remove();
+    useLanguageStore.setState({ language: previousLanguage });
     initializeProducts(products);
     useRecentlyViewedStore.setState({ items: [] });
   }

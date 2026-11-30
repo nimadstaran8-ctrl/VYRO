@@ -18,6 +18,7 @@ import { useRecentlyViewedStore } from '../../stores/recentlyViewedStore';
 import { useLanguageStore } from '../../stores/languageStore';
 import { t } from '../../lib/i18n';
 import { productPath, publicImageUrl, SITE_ORIGIN } from '../../constants/seo';
+import { convertUsdToRial, formatUsdPrice } from '../../services/currency';
 
 export function ProductDetails() {
   const { slug } = useParams<{ slug: string }>();
@@ -53,6 +54,10 @@ export function ProductDetails() {
   const related = getRelatedProducts(product, 4);
   const name = getProductName(product, language);
   const canonicalPath = productPath(product.slug);
+  const productUrl = SITE_ORIGIN + canonicalPath;
+  const price = language === 'fa'
+    ? convertUsdToRial(product.priceUSD)
+    : Number(formatUsdPrice(product.priceUSD).replace(/[$,]/g, ''));
   const image = [product.primaryImage, ...product.images].find((candidate) =>
     candidate !== '/images/site/fallback.svg' && publicImageUrl(candidate),
   );
@@ -95,14 +100,20 @@ export function ProductDetails() {
         description={product.description}
         canonicalPath={canonicalPath}
         image={image}
-        structuredData={{
+        structuredData={Number.isFinite(price) && price > 0 ? {
           '@context': 'https://schema.org',
           '@type': 'Product',
           name,
           description: product.description,
           image: publicImageUrl(image),
-          url: SITE_ORIGIN + canonicalPath,
-        }}
+          url: productUrl,
+          offers: {
+            '@type': 'Offer',
+            url: productUrl,
+            price,
+            priceCurrency: language === 'fa' ? 'IRR' : 'USD',
+          },
+        } : undefined}
       />
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
