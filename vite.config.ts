@@ -4,7 +4,11 @@ import { fileURLToPath } from 'node:url'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
 import { localizedPath, productPath, PUBLIC_PAGE_PATHS, SITE_LANGUAGES, SITE_ORIGIN } from './src/constants/seo.ts'
+import { ROUTES } from './src/constants/routes.ts'
 import { products } from './src/data/mock/products.ts'
+
+// Update only when the homepage copy or search metadata changes materially.
+const HOME_CONTENT_LAST_MODIFIED = '2026-11-30T21:18:16+03:30'
 
 function mobileHomeStyles(): Plugin {
   const critical = readFileSync(new URL('./src/styles/mobile-home-critical.css', import.meta.url), 'utf8')
@@ -45,6 +49,7 @@ function searchFiles(): Plugin {
         return SITE_LANGUAGES.map((locale) => [
           '  <url>',
           `    <loc>${SITE_ORIGIN}${localizedPath(path, locale)}</loc>`,
+          ...(path === ROUTES.HOME ? [`    <lastmod>${HOME_CONTENT_LAST_MODIFIED}</lastmod>`] : []),
           ...alternates,
           `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}${path}"/>`,
           '  </url>',
