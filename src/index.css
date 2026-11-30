@@ -37,10 +37,15 @@ html {
 
 .home-preview {
   display: grid;
-  min-height: 100vh;
+  min-height: calc(100vh + 5rem);
   place-items: center;
+  /* Reserve the same header space as the React layout without collapsing into body. */
+  border-top: 5rem solid var(--color-background);
   background: linear-gradient(rgb(0 0 0 / 55%), rgb(0 0 0 / 55%)),
     #000 url("/images/find-your-vibe-bg.jpg") left center / cover no-repeat;
+  background-image: linear-gradient(rgb(0 0 0 / 55%), rgb(0 0 0 / 55%)),
+    image-set(url("/images/find-your-vibe-bg.webp") type("image/webp"), url("/images/find-your-vibe-bg.jpg") type("image/jpeg"));
+  background-clip: padding-box;
 }
 
 @media (min-width: 640px) {

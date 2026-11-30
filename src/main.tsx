@@ -5,10 +5,14 @@ import { HelmetProvider } from 'react-helmet-async'
 import '@fontsource-variable/vazirmatn'
 import './index.css'
 import App from './app/App.tsx'
+import { loadHome, loadLayout } from './app/routes/routes'
 import { getSiteLanguage, localizedPath } from './constants/seo'
 import { useLanguageStore } from './stores/languageStore'
 
 const language = getSiteLanguage(window.location.pathname)
+if (window.location.pathname === '/' || window.location.pathname === '/en/' || window.location.pathname === '/en') {
+  void Promise.all([loadLayout(), loadHome()]).catch(() => {})
+}
 useLanguageStore.getState().setLanguage(language)
 document.documentElement.lang = language
 document.documentElement.dir = language === 'fa' ? 'rtl' : 'ltr'

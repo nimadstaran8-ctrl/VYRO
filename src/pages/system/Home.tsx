@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { SEO } from '../../components/ui/SEO';
 import { Button } from '../../components/ui/Button';
 import { ProductGrid } from '../../components/product/ProductGrid';
@@ -31,37 +30,31 @@ export function Home() {
 
       <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-black">
         <div className="absolute inset-0">
-          <img
-            src={DEFAULT_SOCIAL_IMAGE}
-            alt=""
-            fetchPriority="high"
-            className="h-full! w-full object-cover object-left sm:object-center"
-          />
+          <picture className="block h-full">
+            <source type="image/webp" srcSet="/images/find-your-vibe-bg.webp" />
+            <img
+              src={DEFAULT_SOCIAL_IMAGE}
+              alt=""
+              fetchPriority="high"
+              className="h-full! w-full object-cover object-left sm:object-center"
+            />
+          </picture>
           <div className="absolute inset-0 bg-black/55" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-5xl px-4 py-32 text-center sm:px-6 lg:px-8">
           <p lang="en" className="mb-3 text-sm font-semibold tracking-widest text-white">VYRO</p>
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1 }}
+          <h1
             className="text-5xl font-semibold uppercase tracking-tight text-white sm:text-7xl md:text-8xl"
           >
             {heroText.title}
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.25 }}
+          </h1>
+          <p
             className="mx-auto mt-6 max-w-md text-lg text-white/80 sm:text-xl"
           >
             {heroText.subtitle}
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
+          </p>
+          <div
             className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
           >
             <Button variant="accent" size="lg" asChild>
@@ -70,7 +63,7 @@ export function Home() {
             <Button variant="outline" size="lg" className="border-white text-white hover:bg-white hover:text-black" asChild>
               <Link to="/style-finder">{t('nav.styleFinder', language)}</Link>
             </Button>
-          </motion.div>
+          </div>
         </div>
       </section>
 

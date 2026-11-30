@@ -1,6 +1,7 @@
 import { lazy } from 'react';
+import { loadLayout } from './routes';
 
-const Layout = lazy(() => import('../../components/layout/Layout').then(m => ({ default: m.Layout })));
+const Layout = lazy(loadLayout);
 const PageTransition = lazy(() => import('../../components/layout/PageTransition').then(m => ({ default: m.PageTransition })));
 
 export { Layout, PageTransition };

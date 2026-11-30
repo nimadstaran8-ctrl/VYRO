@@ -3,7 +3,9 @@ import { ROUTES } from '../../constants/routes';
 import { ProtectedAdminRoute } from '../../components/layout/ProtectedAdminRoute';
 import { RequireAuth } from '../../components/layout/RequireAuth';
 
-const Home = lazy(() => import('../../pages/system/Home').then(m => ({ default: m.Home })));
+export const loadHome = () => import('../../pages/system/Home').then(m => ({ default: m.Home }));
+export const loadLayout = () => import('../../components/layout/Layout').then(m => ({ default: m.Layout }));
+const Home = lazy(loadHome);
 const Shop = lazy(() => import('../../pages/shop/Shop').then(m => ({ default: m.Shop })));
 const Hats = lazy(() => import('../../pages/shop/Hats').then(m => ({ default: m.Hats })));
 const Glasses = lazy(() => import('../../pages/shop/Glasses').then(m => ({ default: m.Glasses })));

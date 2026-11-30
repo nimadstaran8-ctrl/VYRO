@@ -10,6 +10,7 @@ import { useLanguageStore } from '../../stores/languageStore';
 import { t } from '../../lib/i18n';
 import { cn } from '../../lib/utils';
 import type { Product } from '../../types';
+import { products as bundledProducts } from '../../data/mock/products';
 
 interface ProductCardProps {
   product: Product;
@@ -17,6 +18,8 @@ interface ProductCardProps {
 }
 
 const FALLBACK_IMAGE = '/images/site/fallback.svg';
+const bundledPhotos = new Set(bundledProducts.flatMap(({ images }) => images)
+  .filter((url) => /^\/images\/products\/photos\/[a-z0-9-]+\.jpg$/.test(url)));
 
 export function ProductCard({ product, className }: ProductCardProps) {
   const [isHovered, setIsHovered] = useState(false);
@@ -24,6 +27,8 @@ export function ProductCard({ product, className }: ProductCardProps) {
   const [image2Error, setImage2Error] = useState(false);
   const { addItem } = useCartStore();
   const language = useLanguageStore((state) => state.language);
+  const image = imageError ? FALLBACK_IMAGE : product.primaryImage || product.images[0];
+  const cardPhoto = bundledPhotos.has(image) ? image.split('/').at(-1)?.replace(/\.jpg$/, '.webp') : undefined;
 
   const handleQuickAdd = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -59,13 +64,23 @@ export function ProductCard({ product, className }: ProductCardProps) {
         className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-background"
         aria-label={getProductName(product, language)}
       >
-        <img
-          src={imageError ? FALLBACK_IMAGE : product.primaryImage || product.images[0]}
-          alt={getProductName(product, language)}
-          className="absolute inset-0 h-full! w-full object-contain"
-          loading="eager"
-          onError={handleImageError}
-        />
+        <picture>
+          {cardPhoto && (
+            <source
+              type="image/webp"
+              srcSet={`/images/products/card-480/${cardPhoto} 480w, /images/products/card-800/${cardPhoto} 800w`}
+              sizes="(min-width: 1280px) 300px, (min-width: 1024px) 32vw, 50vw"
+            />
+          )}
+          <img
+            src={image}
+            alt={getProductName(product, language)}
+            className="absolute inset-0 h-full! w-full object-contain"
+            loading="lazy"
+            decoding="async"
+            onError={handleImageError}
+          />
+        </picture>
         {product.images.length > 1 && !image2Error && (
           <motion.img
             src={product.images[1]}

@@ -2,6 +2,13 @@
 <html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      if (location.pathname === '/en/' || location.pathname === '/en') {
+        const hero = document.createElement('link');
+        Object.assign(hero, { rel: 'preload', as: 'image', href: '/images/find-your-vibe-bg.webp', type: 'image/webp', fetchPriority: 'high' });
+        document.head.append(hero);
+      }
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#111111" />
@@ -20,9 +27,9 @@
           <p class="mb-3 text-sm font-semibold tracking-widest text-white">VYRO</p>
           <h1 class="text-5xl font-semibold uppercase tracking-tight text-white sm:text-7xl md:text-8xl">Find Your Vibe.</h1>
           <p class="mx-auto mt-6 max-w-md text-lg text-white/80 sm:text-xl">Hats and glasses made for your style.</p>
-          <nav class="mt-10 flex flex-wrap justify-center gap-4 text-white">
-            <a href="/en/shop" class="rounded-full bg-white px-6 py-3 text-black">Shop</a>
-            <a href="/" lang="fa" hreflang="fa" class="rounded-full border border-white px-6 py-3">وایرو به فارسی</a>
+          <nav class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <a href="/en/shop" class="rounded-full bg-accent px-8 py-4 text-sm font-medium tracking-wide text-on-accent">Browse All Products</a>
+            <a href="/en/style-finder" class="rounded-full border border-white px-8 py-4 text-sm font-medium tracking-wide text-white">Style Finder</a>
           </nav>
         </div>
       </main>

@@ -43,7 +43,7 @@ function renderRoutes(routes: RouteWithChildren[], parentPath = '') {
         key={path}
         path={fullPath}
         element={
-          <Suspense fallback={<PageLoader />}>
+          path === ROUTES.HOME ? <Element /> : <Suspense fallback={<PageLoader />}>
             <Element />
           </Suspense>
         }
@@ -56,7 +56,7 @@ function AnimatedRoutes() {
   const location = useLocation();
 
   return (
-    <AnimatePresence mode="wait">
+    <AnimatePresence initial={location.pathname !== ROUTES.HOME} mode="wait">
       <PageTransition key={location.pathname}>
         <Routes location={location}>
           <Route path="/" element={<Layout />}>

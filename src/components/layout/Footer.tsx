@@ -43,6 +43,7 @@ function SocialLink({ url, label, children, phone = false }: SocialLinkProps) {
     return (
       <span
         className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white/40"
+        role="img"
         aria-label={label}
         title={phone ? label : `${label} URL is not configured`}
       >
