@@ -13,8 +13,8 @@ export function Home() {
   const language = useLanguageStore((state) => state.language);
 
   const heroText = language === 'fa' 
-    ? { title: 'وایرو', subtitle: 'فروشگاه کلاه، عینک آفتابی و فریم عینک' }
-    : { title: 'VYRO', subtitle: 'Shop hats, sunglasses, and eyewear frames' };
+    ? { title: 'استایل خود را پیدا کن', subtitle: 'کلاه و عینک‌هایی طراحی شده برای استایل شما' }
+    : { title: 'Find Your Vibe.', subtitle: 'Hats and glasses made for your style.' };
 
   const styleAssistantText = language === 'fa'
     ? { label: 'مشاور استایل', title: 'چه عینکی به فرم صورتم میاد؟', description: 'فرم صورتت رو انتخاب کن و فریم‌های موجودی که بهت میاد رو ببین.', action: 'پیدا کردن فریم' }
@@ -41,6 +41,7 @@ export function Home() {
         </div>
 
         <div className="relative z-10 mx-auto max-w-5xl px-4 py-32 text-center sm:px-6 lg:px-8">
+          <p lang="en" className="mb-3 text-sm font-semibold tracking-widest text-white">VYRO</p>
           <motion.h1
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
