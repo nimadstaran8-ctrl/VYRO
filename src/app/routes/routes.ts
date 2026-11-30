@@ -9,6 +9,8 @@ const Home = lazy(loadHome);
 const Shop = lazy(() => import('../../pages/shop/Shop').then(m => ({ default: m.Shop })));
 const Hats = lazy(() => import('../../pages/shop/Hats').then(m => ({ default: m.Hats })));
 const Glasses = lazy(() => import('../../pages/shop/Glasses').then(m => ({ default: m.Glasses })));
+const HatSizeGuide = lazy(() => import('../../pages/info/BuyingGuides').then(m => ({ default: m.HatSizeGuide })));
+const FrameGuide = lazy(() => import('../../pages/info/BuyingGuides').then(m => ({ default: m.FrameGuide })));
 const ProductDetails = lazy(() => import('../../pages/shop/ProductDetails').then(m => ({ default: m.ProductDetails })));
 const StyleFinder = lazy(() => import('../../pages/shop/StyleFinder').then(m => ({ default: m.StyleFinder })));
 const Wishlist = lazy(() => import('../../pages/shop/Wishlist').then(m => ({ default: m.Wishlist })));
@@ -78,6 +80,8 @@ export const routeConfig: RouteConfig[] = [
   { path: ROUTES.SHOP, Element: Shop },
   { path: ROUTES.HATS, Element: Hats },
   { path: ROUTES.GLASSES, Element: Glasses },
+  { path: ROUTES.HAT_SIZE_GUIDE, Element: HatSizeGuide },
+  { path: ROUTES.FRAME_GUIDE, Element: FrameGuide },
   { path: ROUTES.PRODUCT, Element: ProductDetails },
   { path: ROUTES.STYLE_FINDER, Element: StyleFinder },
   { path: ROUTES.WISHLIST, Element: Wishlist },

@@ -3,6 +3,8 @@ export const ROUTES = {
   SHOP: '/shop',
   HATS: '/hats',
   GLASSES: '/glasses',
+  HAT_SIZE_GUIDE: '/guides/hat-size',
+  FRAME_GUIDE: '/guides/frames-by-face-shape',
   PRODUCT: '/product/:slug',
   STYLE_FINDER: '/style-finder',
   WISHLIST: '/wishlist',

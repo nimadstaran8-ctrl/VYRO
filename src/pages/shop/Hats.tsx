@@ -1,5 +1,7 @@
 import { useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import { SEO } from '../../components/ui/SEO';
+import { ROUTES } from '../../constants/routes';
 import { ProductGrid } from '../../components/product/ProductGrid';
 import { getProductsByCategory } from '../../services/catalog/productService';
 import { useImageStoreVersion } from '../../hooks/useImageStoreVersion';
@@ -26,6 +28,9 @@ export function Hats() {
         <div className="mb-12 text-center">
           <h1 className="text-3xl font-semibold uppercase tracking-wider text-primary md:text-4xl">{t('nav.hats', language)}</h1>
           <p className="mt-3 text-text-secondary">{language === 'fa' ? 'سبک خود را تکمیل کنید' : 'Complete your look'}</p>
+          <Link to={ROUTES.HAT_SIZE_GUIDE} className="mt-4 inline-block text-sm font-medium text-primary underline underline-offset-4">
+            {language === 'fa' ? 'راهنمای انتخاب سایز کلاه' : 'Hat size guide'}
+          </Link>
         </div>
         <ProductGrid products={hats} />
       </div>
