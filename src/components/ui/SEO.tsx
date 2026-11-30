@@ -1,7 +1,10 @@
 import { useLayoutEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { useLocation } from 'react-router-dom';
-import { DEFAULT_SOCIAL_IMAGE, isPrivatePath, publicImageUrl, SITE_NAME, SITE_ORIGIN } from '../../constants/seo';
+import { useHref, useLocation } from 'react-router-dom';
+import {
+  DEFAULT_SOCIAL_IMAGE, getSiteLanguage, isPrivatePath, localizedPath,
+  publicImageUrl, SITE_LANGUAGES, SITE_NAME, SITE_ORIGIN,
+} from '../../constants/seo';
 
 interface SEOProps {
   title: string;
@@ -14,9 +17,10 @@ interface SEOProps {
 
 export function SEO({ title, description, image, canonicalPath, notFound, structuredData }: SEOProps) {
   const { pathname } = useLocation();
+  const language = getSiteLanguage(useHref('/'));
   const path = canonicalPath ?? (pathname.replace(/\/+$/, '').toLowerCase() || '/');
   const privatePage = isPrivatePath(pathname);
-  const canonical = !notFound && !privatePage ? SITE_ORIGIN + path : undefined;
+  const canonical = !notFound && !privatePage ? SITE_ORIGIN + localizedPath(path, language) : undefined;
   const fullTitle = `${title} | VYRO`;
   const socialImage = publicImageUrl(image) ?? SITE_ORIGIN + DEFAULT_SOCIAL_IMAGE;
 
@@ -39,6 +43,10 @@ export function SEO({ title, description, image, canonicalPath, notFound, struct
       <meta name="twitter:card" content="summary_large_image" />
       {canonical && <meta property="og:url" content={canonical} />}
       {canonical && <link rel="canonical" href={canonical} />}
+      {canonical && SITE_LANGUAGES.map((locale) => (
+        <link key={locale} rel="alternate" hrefLang={locale} href={SITE_ORIGIN + localizedPath(path, locale)} />
+      ))}
+      {canonical && <link rel="alternate" hrefLang="x-default" href={SITE_ORIGIN + path} />}
       {notFound && !privatePage && <meta name="robots" content="noindex" />}
       {structuredData && (
         <script type="application/ld+json">

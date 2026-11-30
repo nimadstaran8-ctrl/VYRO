@@ -13,8 +13,8 @@ export function Home() {
   const language = useLanguageStore((state) => state.language);
 
   const heroText = language === 'fa' 
-    ? { title: 'استایل خود را پیدا کن', subtitle: 'کلاه و عینک‌هایی طراحی شده برای استایل شما' }
-    : { title: 'Find Your Vibe.', subtitle: 'Hats and glasses made for your style.' };
+    ? { title: 'وایرو', subtitle: 'فروشگاه کلاه، عینک آفتابی و فریم عینک' }
+    : { title: 'VYRO', subtitle: 'Shop hats, sunglasses, and eyewear frames' };
 
   const styleAssistantText = language === 'fa'
     ? { label: 'مشاور استایل', title: 'چه عینکی به فرم صورتم میاد؟', description: 'فرم صورتت رو انتخاب کن و فریم‌های موجودی که بهت میاد رو ببین.', action: 'پیدا کردن فریم' }
@@ -23,7 +23,7 @@ export function Home() {
   return (
     <>
       <SEO
-        title={language === 'fa' ? 'فروشگاه کلاه و عینک آفتابی وایرو' : 'Shop Hats and Sunglasses'}
+        title={language === 'fa' ? 'وایرو، فروشگاه کلاه و عینک آفتابی' : 'Hats, Caps and Sunglasses'}
         description={language === 'fa'
           ? 'انواع کلاه کپ، کلاه باکت، عینک آفتابی و فریم عینک را در فروشگاه وایرو ببینید و مدل مناسب استایل خود را پیدا کنید.'
           : 'Browse caps, bucket hats, sunglasses, and frames at VYRO and find a style that suits you.'}
@@ -31,7 +31,7 @@ export function Home() {
           '@context': 'https://schema.org',
           '@type': 'WebSite',
           name: 'وایرو',
-          alternateName: 'VYRO',
+          alternateName: ['VYRO', 'vyro-shop.ir'],
           url: SITE_ORIGIN + '/',
         }}
       />

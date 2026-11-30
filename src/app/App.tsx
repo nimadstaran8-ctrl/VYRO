@@ -1,5 +1,5 @@
 import { Suspense, useEffect } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, useHref, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import { Layout, PageTransition } from './routes/routeConfig';
 import { routeConfig, type RouteConfig } from './routes/routes';
@@ -7,7 +7,8 @@ import { useLanguageStore } from '../stores/languageStore';
 import { useThemeStore, applyTheme } from '../stores/themeStore';
 import { getDirection } from '../lib/i18n';
 import { useImageStoreVersion } from '../hooks/useImageStoreVersion';
-import { isPrivatePath } from '../constants/seo';
+import { getSiteLanguage, isPrivatePath } from '../constants/seo';
+import { ROUTES } from '../constants/routes';
 
 function PageLoader() {
   return (
@@ -69,6 +70,7 @@ function AnimatedRoutes() {
 
 export default function App() {
   const { pathname } = useLocation();
+  const siteLanguage = getSiteLanguage(useHref('/'));
   const language = useLanguageStore((state) => state.language);
   const direction = getDirection(language);
   const theme = useThemeStore((state) => state.theme);
@@ -81,6 +83,13 @@ export default function App() {
     document.documentElement.dir = direction;
     document.documentElement.lang = language;
   }, [direction, language]);
+
+  useEffect(() => {
+    const route = pathname.toLowerCase();
+    if (route !== ROUTES.ADMIN && !route.startsWith(ROUTES.ADMIN + '/') && language !== siteLanguage) {
+      useLanguageStore.getState().setLanguage(siteLanguage);
+    }
+  }, [pathname, language, siteLanguage]);
 
   useEffect(() => {
     applyTheme(theme);

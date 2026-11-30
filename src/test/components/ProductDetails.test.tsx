@@ -102,6 +102,8 @@ it('replaces the default head and removes the canonical when a product is missin
     expect(descriptions).toHaveLength(1);
     expect(descriptions[0].getAttribute('content')).toBe(product.description);
     expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(productUrl);
+    expect(document.head.querySelector('link[hreflang="en"]')?.getAttribute('href'))
+      .toBe('https://vyro-shop.ir/en/product/' + product.slug);
     expect(document.head.querySelector('meta[property="og:image"]')?.getAttribute('content'))
       .toBe('https://vyro-shop.ir' + product.images[0]);
     const productData = document.querySelector('script[type="application/ld+json"]');
@@ -121,12 +123,28 @@ it('replaces the default head and removes the canonical when a product is missin
     });
 
     initializeProducts([{ ...product, status: 'out-of-stock' }]);
-    await act(async () => useLanguageStore.setState({ language: 'en' }));
+    await act(async () => {
+      useLanguageStore.setState({ language: 'en' });
+      root.render(
+        <HelmetProvider>
+          <MemoryRouter key="en" basename="/en/" initialEntries={['/en/product/' + product.slug]}>
+            <Link to="/product/missing" id="missing-product">Missing product</Link>
+            <Routes>
+              <Route path="/product/:slug" element={<ProductDetails />} />
+            </Routes>
+          </MemoryRouter>
+        </HelmetProvider>,
+      );
+    });
+    const englishUrl = 'https://vyro-shop.ir/en/product/' + product.slug;
+    expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(englishUrl);
+    expect(document.head.querySelector('link[hreflang="fa"]')?.getAttribute('href')).toBe(productUrl);
     const englishData = document.querySelector('script[type="application/ld+json"]');
     expect(JSON.parse(englishData!.textContent!).offers).toMatchObject({
       price: product.priceUSD,
       priceCurrency: 'USD',
       availability: 'https://schema.org/OutOfStock',
+      url: englishUrl,
     });
     const buyNowButton = [...container.querySelectorAll('button')]
       .find((button) => button.textContent?.trim() === 'Buy Now');

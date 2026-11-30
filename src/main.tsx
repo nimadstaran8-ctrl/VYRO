@@ -5,11 +5,18 @@ import { HelmetProvider } from 'react-helmet-async'
 import '@fontsource-variable/vazirmatn'
 import './index.css'
 import App from './app/App.tsx'
+import { getSiteLanguage, localizedPath } from './constants/seo'
+import { useLanguageStore } from './stores/languageStore'
+
+const language = getSiteLanguage(window.location.pathname)
+useLanguageStore.getState().setLanguage(language)
+document.documentElement.lang = language
+document.documentElement.dir = language === 'fa' ? 'rtl' : 'ltr'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <HelmetProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={localizedPath('/', language)}>
         <App />
       </BrowserRouter>
     </HelmetProvider>

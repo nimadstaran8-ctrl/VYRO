@@ -1,6 +1,6 @@
 import { getProductName } from '../../services/catalog/productName';
 import { useState, useEffect } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useParams, useNavigate, useHref, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ShoppingBag, Zap } from 'lucide-react';
 import { SEO } from '../../components/ui/SEO';
@@ -18,7 +18,8 @@ import { useRecentlyViewedStore } from '../../stores/recentlyViewedStore';
 import { useLanguageStore } from '../../stores/languageStore';
 import { t } from '../../lib/i18n';
 import {
-  ORGANIZATION_ID, productPath, publicImageUrl, RETURN_POLICY_ID, SHIPPING_POLICY_ID, SITE_ORIGIN,
+  ORGANIZATION_ID, getSiteLanguage, localizedPath, productPath, publicImageUrl,
+  RETURN_POLICY_ID, SHIPPING_POLICY_ID, SITE_ORIGIN,
 } from '../../constants/seo';
 import { convertUsdToRial, formatUsdPrice } from '../../services/currency';
 
@@ -30,6 +31,7 @@ export function ProductDetails() {
   const addRecentlyViewed = useRecentlyViewedStore(state => state.addItem);
   const productId = product?.id;
   const language = useLanguageStore((state) => state.language);
+  const siteLanguage = getSiteLanguage(useHref('/'));
 
   const [color, setColor] = useState(product?.colors[0] || '');
   const [quantity, setQuantity] = useState(1);
@@ -56,7 +58,7 @@ export function ProductDetails() {
   const related = getRelatedProducts(product, 4);
   const name = getProductName(product, language);
   const canonicalPath = productPath(product.slug);
-  const productUrl = SITE_ORIGIN + canonicalPath;
+  const productUrl = SITE_ORIGIN + localizedPath(canonicalPath, siteLanguage);
   const inStock = product.status !== 'out-of-stock' && product.stock > 0;
   const price = language === 'fa'
     ? convertUsdToRial(product.priceUSD)

@@ -25,7 +25,7 @@ export function Glasses() {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="mb-12 text-center">
           <h1 className="text-3xl font-semibold uppercase tracking-wider text-primary md:text-4xl">{t('nav.glasses', language)}</h1>
-          <p className="mt-3 text-text-secondary">{"عینک‌هایی که استایل شما را کامل می‌کنند"}</p>
+          <p className="mt-3 text-text-secondary">{language === 'fa' ? 'عینک‌هایی که استایل شما را کامل می‌کنند' : 'Eyewear to complete your look'}</p>
         </div>
         <ProductGrid products={glasses} />
       </div>
