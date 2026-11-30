@@ -22,12 +22,23 @@ if (window.location.pathname !== '/') {
   document.querySelector('[data-site-identity]')?.remove()
 }
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <HelmetProvider>
-      <BrowserRouter basename={localizedPath('/', language)}>
-        <App />
-      </BrowserRouter>
-    </HelmetProvider>
-  </StrictMode>,
-)
+function renderStorefront() {
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <HelmetProvider>
+        <BrowserRouter basename={localizedPath('/', language)}>
+          <App />
+        </BrowserRouter>
+      </HelmetProvider>
+    </StrictMode>,
+  )
+}
+
+const mobileStyles = document.querySelector<HTMLLinkElement>('link[data-mobile-styles]')
+if (mobileStyles?.media === 'not all' && !window.matchMedia('(min-width: 640px)').matches) {
+  // Keep the immediately styled homepage visible until the app styles are ready.
+  mobileStyles.addEventListener('load', renderStorefront, { once: true })
+  mobileStyles.addEventListener('error', renderStorefront, { once: true })
+} else {
+  renderStorefront()
+}

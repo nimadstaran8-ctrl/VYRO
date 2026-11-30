@@ -54,6 +54,13 @@ html {
   }
 }
 
+@media (max-width: 639px) and (max-aspect-ratio: 4/5) {
+  .home-preview {
+    background-image: linear-gradient(rgb(0 0 0 / 55%), rgb(0 0 0 / 55%)),
+      image-set(url("/images/find-your-vibe-bg-mobile.webp") type("image/webp"), url("/images/find-your-vibe-bg.jpg") type("image/jpeg"));
+  }
+}
+
 @media (max-width: 639px) {
   html,
   body {

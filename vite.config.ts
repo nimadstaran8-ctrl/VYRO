@@ -1,8 +1,32 @@
 import tailwindcss from '@tailwindcss/vite'
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
 import { localizedPath, productPath, PUBLIC_PAGE_PATHS, SITE_LANGUAGES, SITE_ORIGIN } from './src/constants/seo.ts'
 import { products } from './src/data/mock/products.ts'
+
+function mobileHomeStyles(): Plugin {
+  const critical = readFileSync(new URL('./src/styles/mobile-home-critical.css', import.meta.url), 'utf8')
+
+  return {
+    name: 'vyro-mobile-home-styles',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html) {
+        // The generated stylesheet still loads normally at desktop widths.
+        return html.replace(/<link rel="stylesheet"[^>]*href="([^"]+\.css)"[^>]*>/g, (link) => {
+          const desktop = link.replace('>', ' media="(min-width: 640px), print">')
+          const mobile = link.replace('>', ' media="not all" data-mobile-styles onload="this.media=\'not all and (min-width: 640px)\'" onerror="this.media=\'not all and (min-width: 640px)\'">')
+          const noScript = link.replace('>', ' media="not all and (min-width: 640px)">')
+
+          return `<style>${critical}</style>\n    ${desktop}\n    ${mobile}\n    <noscript>${noScript}</noscript>`
+        })
+      },
+    },
+  }
+}
 
 function searchFiles(): Plugin {
   return {
@@ -48,7 +72,7 @@ function searchFiles(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), searchFiles()],
+  plugins: [react(), tailwindcss(), mobileHomeStyles(), searchFiles()],
   build: {
     rolldownOptions: {
       input: [
@@ -58,4 +82,3 @@ export default defineConfig({
     },
   },
 })
-import { fileURLToPath } from 'node:url'

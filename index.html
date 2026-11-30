@@ -2,15 +2,18 @@
 <html lang="fa" dir="rtl">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>
       if (location.pathname === '/') {
         const hero = document.createElement('link');
-        Object.assign(hero, { rel: 'preload', as: 'image', href: '/images/find-your-vibe-bg.webp', type: 'image/webp', fetchPriority: 'high' });
+        const image = matchMedia('(max-width: 639px) and (max-aspect-ratio: 4/5)').matches
+          ? '/images/find-your-vibe-bg-mobile.webp'
+          : '/images/find-your-vibe-bg.webp';
+        Object.assign(hero, { rel: 'preload', as: 'image', href: image, type: 'image/webp', fetchPriority: 'high' });
         document.head.append(hero);
       }
     </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#111111" />
     <meta data-seo-default name="description" content="انواع کلاه کپ، کلاه باکت، عینک آفتابی و فریم عینک را در فروشگاه وایرو ببینید و مدل مناسب استایل خود را پیدا کنید." />
     <meta data-seo-default property="og:title" content="وایرو، فروشگاه کلاه و عینک آفتابی | VYRO" />

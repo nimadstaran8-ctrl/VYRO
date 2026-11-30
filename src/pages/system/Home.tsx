@@ -31,6 +31,11 @@ export function Home() {
       <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-black">
         <div className="absolute inset-0">
           <picture className="block h-full">
+            <source
+              media="(max-width: 639px) and (max-aspect-ratio: 4/5)"
+              type="image/webp"
+              srcSet="/images/find-your-vibe-bg-mobile.webp"
+            />
             <source type="image/webp" srcSet="/images/find-your-vibe-bg.webp" />
             <img
               src={DEFAULT_SOCIAL_IMAGE}
