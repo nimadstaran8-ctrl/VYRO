@@ -6,6 +6,7 @@ import { ProductGrid } from '../../components/product/ProductGrid';
 import { getFeaturedProducts } from '../../services/catalog/productService';
 import { useLanguageStore } from '../../stores/languageStore';
 import { t } from '../../lib/i18n';
+import { DEFAULT_SOCIAL_IMAGE } from '../../constants/seo';
 
 export function Home() {
   const featured = getFeaturedProducts(4);
@@ -31,7 +32,7 @@ export function Home() {
       <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-black">
         <div className="absolute inset-0">
           <img
-            src="/images/find-your-vibe-bg.png"
+            src={DEFAULT_SOCIAL_IMAGE}
             alt=""
             fetchPriority="high"
             className="h-full! w-full object-cover object-left sm:object-center"

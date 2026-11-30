@@ -35,6 +35,20 @@ html {
   scroll-behavior: smooth;
 }
 
+.home-preview {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  background: linear-gradient(rgb(0 0 0 / 55%), rgb(0 0 0 / 55%)),
+    #000 url("/images/find-your-vibe-bg.jpg") left center / cover no-repeat;
+}
+
+@media (min-width: 640px) {
+  .home-preview {
+    background-position: center;
+  }
+}
+
 @media (max-width: 639px) {
   html,
   body {

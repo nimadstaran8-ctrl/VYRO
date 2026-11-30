@@ -8,7 +8,7 @@ export type SiteLanguage = (typeof SITE_LANGUAGES)[number];
 export const ORGANIZATION_ID = SITE_ORIGIN + '/#organization';
 export const SHIPPING_POLICY_ID = SITE_ORIGIN + ROUTES.SHIPPING + '#policy';
 export const RETURN_POLICY_ID = SITE_ORIGIN + ROUTES.RETURNS + '#policy';
-export const DEFAULT_SOCIAL_IMAGE = '/images/find-your-vibe-bg.png';
+export const DEFAULT_SOCIAL_IMAGE = '/images/find-your-vibe-bg.jpg';
 
 export const PUBLIC_PAGE_PATHS = [
   ROUTES.HOME,

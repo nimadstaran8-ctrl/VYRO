@@ -142,7 +142,7 @@ export function StyleFinder() {
 
   return (
     <div
-      className="relative overflow-hidden rounded-3xl border border-border bg-[url('/images/find-your-vibe-bg.png')] bg-cover bg-center bg-no-repeat p-6 shadow-2xl shadow-cyan-900/10 md:p-10 dark:border-white/10"
+      className="relative overflow-hidden rounded-3xl border border-border bg-[url('/images/find-your-vibe-bg.jpg')] bg-cover bg-center bg-no-repeat p-6 shadow-2xl shadow-cyan-900/10 md:p-10 dark:border-white/10"
     >
       <div className="pointer-events-none absolute -end-20 -top-20 h-64 w-64 rounded-full bg-cyan-500/10 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-20 -start-20 h-64 w-64 rounded-full bg-violet-500/10 blur-3xl" />

@@ -10,16 +10,23 @@
     <meta data-seo-default property="og:description" content="Browse caps, bucket hats, sunglasses, and frames at VYRO and find a style that suits you." />
     <meta data-seo-default property="og:type" content="website" />
     <meta data-seo-default property="og:site_name" content="وایرو | VYRO" />
-    <meta data-seo-default property="og:image" content="https://vyro-shop.ir/images/find-your-vibe-bg.png" />
+    <meta data-seo-default property="og:image" content="https://vyro-shop.ir/images/find-your-vibe-bg.jpg" />
     <title data-seo-default>Hats, Caps and Sunglasses | VYRO</title>
   </head>
   <body>
-    <div id="root"></div>
-    <noscript>
-      <h1>VYRO</h1>
-      <p>Shop hats, sunglasses, and eyewear frames.</p>
-      <a href="/" lang="fa" hreflang="fa">وایرو به فارسی</a>
-    </noscript>
+    <div id="root">
+      <main id="initial-home" class="home-preview">
+        <div class="relative z-10 mx-auto max-w-5xl px-4 py-32 text-center sm:px-6 lg:px-8">
+          <h1 class="text-5xl font-semibold uppercase tracking-tight text-white sm:text-7xl md:text-8xl">VYRO</h1>
+          <p class="mx-auto mt-6 max-w-md text-lg text-white/80 sm:text-xl">Shop hats, sunglasses, and eyewear frames</p>
+          <nav class="mt-10 flex flex-wrap justify-center gap-4 text-white">
+            <a href="/en/shop" class="rounded-full bg-white px-6 py-3 text-black">Shop</a>
+            <a href="/" lang="fa" hreflang="fa" class="rounded-full border border-white px-6 py-3">وایرو به فارسی</a>
+          </nav>
+        </div>
+      </main>
+    </div>
+    <script>if (!['/en', '/en/'].includes(location.pathname)) document.getElementById('initial-home').remove();</script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

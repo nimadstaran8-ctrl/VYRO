@@ -10,7 +10,7 @@
     <meta data-seo-default property="og:description" content="انواع کلاه کپ، کلاه باکت، عینک آفتابی و فریم عینک را در فروشگاه وایرو ببینید و مدل مناسب استایل خود را پیدا کنید." />
     <meta data-seo-default property="og:type" content="website" />
     <meta data-seo-default property="og:site_name" content="وایرو | VYRO" />
-    <meta data-seo-default property="og:image" content="https://vyro-shop.ir/images/find-your-vibe-bg.png" />
+    <meta data-seo-default property="og:image" content="https://vyro-shop.ir/images/find-your-vibe-bg.jpg" />
     <title data-seo-default>وایرو، فروشگاه کلاه و عینک آفتابی | VYRO</title>
     <script type="application/ld+json" data-site-identity>
       {
@@ -38,12 +38,19 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
-    <noscript>
-      <h1>وایرو | VYRO</h1>
-      <p>فروشگاه کلاه، عینک آفتابی و فریم عینک</p>
-      <a href="/en/" lang="en" hreflang="en">VYRO in English</a>
-    </noscript>
+    <div id="root">
+      <main id="initial-home" class="home-preview">
+        <div class="relative z-10 mx-auto max-w-5xl px-4 py-32 text-center sm:px-6 lg:px-8">
+          <h1 class="text-5xl font-semibold uppercase tracking-tight text-white sm:text-7xl md:text-8xl">وایرو</h1>
+          <p class="mx-auto mt-6 max-w-md text-lg text-white/80 sm:text-xl">فروشگاه کلاه، عینک آفتابی و فریم عینک</p>
+          <nav class="mt-10 flex flex-wrap justify-center gap-4 text-white">
+            <a href="/shop" class="rounded-full bg-white px-6 py-3 text-black">فروشگاه</a>
+            <a href="/en/" lang="en" hreflang="en" class="rounded-full border border-white px-6 py-3">VYRO in English</a>
+          </nav>
+        </div>
+      </main>
+    </div>
+    <script>if (location.pathname !== '/') document.getElementById('initial-home').remove();</script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
