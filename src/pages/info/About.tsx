@@ -16,7 +16,9 @@ export function About() {
     <>
       <SEO
         title={t('nav.about', language)}
-        description="VYRO is made for people who believe small details can define a style."
+        description={language === 'fa'
+          ? 'با وایرو و مجموعهٔ کلاه و عینک این فروشگاه آشنا شوید.'
+          : "VYRO is made for people who believe small details can define a style."}
       />
 
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">

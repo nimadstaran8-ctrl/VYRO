@@ -17,8 +17,10 @@ export function Hats() {
   return (
     <>
       <SEO
-        title={t('nav.hats', language)}
-        description="Shop premium hats at VYRO. Caps, bucket hats, fedoras and more."
+        title={language === 'fa' ? 'خرید کلاه کپ، باکت و فدورا' : 'Shop Hats, Caps and Fedoras'}
+        description={language === 'fa'
+          ? 'کلاه کپ، باکت، فدورا و کلاه بافتنی را در فروشگاه وایرو ببینید و مدل مناسب استایل خود را انتخاب کنید.'
+          : "Shop premium hats at VYRO. Caps, bucket hats, fedoras and more."}
       />
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="mb-12 text-center">

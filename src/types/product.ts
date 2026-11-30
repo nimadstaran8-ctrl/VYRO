@@ -1,4 +1,4 @@
-import type { Review } from './review';
+import type { Review } from './review.ts';
 
 export type Category = 'hat' | 'glasses';
 

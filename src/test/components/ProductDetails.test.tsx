@@ -1,6 +1,6 @@
 import { act } from 'react';
 import { createRoot } from 'react-dom/client';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { MemoryRouter, Route, Routes, Link } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { expect, it, vi } from 'vitest';
 import { products } from '../../data/mock/products';
@@ -63,5 +63,55 @@ it('keeps the uploaded image ID in the edit form and resolves it for display', (
   } finally {
     getUrl.mockRestore();
     initializeProducts(products);
+  }
+});
+
+it('replaces the default head and removes the canonical when a product is missing', async () => {
+  const product = products[0];
+  const productUrl = 'https://vyro-shop.ir/product/' + product.slug;
+  const fallback = document.createElement('meta');
+  fallback.name = 'description';
+  fallback.content = 'Storefront default';
+  fallback.setAttribute('data-seo-default', '');
+  document.head.append(fallback);
+
+  const container = document.createElement('div');
+  document.body.append(container);
+  const root = createRoot(container);
+  initializeProducts([product]);
+
+  try {
+    await act(async () => {
+      root.render(
+        <HelmetProvider>
+          <MemoryRouter initialEntries={['/product/' + product.slug + '?utm_source=test#details']}>
+            <Link to="/product/missing" id="missing-product">Missing product</Link>
+            <Routes>
+              <Route path="/product/:slug" element={<ProductDetails />} />
+            </Routes>
+          </MemoryRouter>
+        </HelmetProvider>,
+      );
+    });
+
+    const descriptions = document.head.querySelectorAll('meta[name="description"]');
+    expect(descriptions).toHaveLength(1);
+    expect(descriptions[0].getAttribute('content')).toBe(product.description);
+    expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(productUrl);
+    expect(document.head.querySelector('meta[property="og:image"]')?.getAttribute('content'))
+      .toBe('https://vyro-shop.ir' + product.images[0]);
+    const productData = document.querySelector('script[type="application/ld+json"]');
+    expect(JSON.parse(productData!.textContent!)).toMatchObject({ '@type': 'Product', url: productUrl });
+
+    await act(async () => container.querySelector<HTMLAnchorElement>('#missing-product')!.click());
+    expect(document.head.querySelector('link[rel="canonical"]')).toBeNull();
+    expect(document.head.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe('noindex');
+    expect(document.querySelector('script[type="application/ld+json"]')).toBeNull();
+  } finally {
+    await act(async () => root.unmount());
+    container.remove();
+    fallback.remove();
+    initializeProducts(products);
+    useRecentlyViewedStore.setState({ items: [] });
   }
 });

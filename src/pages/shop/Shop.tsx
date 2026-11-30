@@ -52,8 +52,10 @@ export function Shop() {
   return (
     <>
       <SEO
-        title={t('nav.shop', language)}
-        description="Shop all hats and glasses at VYRO. Find your vibe."
+        title={language === 'fa' ? 'خرید کلاه و عینک آفتابی' : 'Shop Hats and Sunglasses'}
+        description={language === 'fa'
+          ? 'مدل‌های کلاه، عینک آفتابی و فریم عینک وایرو را ببینید و بر اساس دسته‌بندی و قیمت مقایسه کنید.'
+          : "Shop all hats and glasses at VYRO. Find your vibe."}
       />
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="mb-12 text-center">

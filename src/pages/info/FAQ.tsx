@@ -43,7 +43,9 @@ export function FAQ() {
     <>
       <SEO
         title={t('nav.faq', language)}
-        description="Find answers to frequently asked questions about VYRO orders, shipping, returns, and products."
+        description={language === 'fa'
+          ? 'پاسخ سؤال‌های رایج دربارهٔ سفارش، ارسال، مرجوعی و محصولات فروشگاه وایرو را بخوانید.'
+          : "Find answers to frequently asked questions about VYRO orders, shipping, returns, and products."}
       />
       <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="mb-12 text-center">

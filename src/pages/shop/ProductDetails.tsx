@@ -17,6 +17,7 @@ import { useCartStore } from '../../stores/cartStore';
 import { useRecentlyViewedStore } from '../../stores/recentlyViewedStore';
 import { useLanguageStore } from '../../stores/languageStore';
 import { t } from '../../lib/i18n';
+import { productPath, publicImageUrl, SITE_ORIGIN } from '../../constants/seo';
 
 export function ProductDetails() {
   const { slug } = useParams<{ slug: string }>();
@@ -37,9 +38,12 @@ export function ProductDetails() {
   }, [productId, addRecentlyViewed]);
 
   if (!product) {
+    const message = t('errors.productNotFound', language);
+
     return (
       <div className="mx-auto max-w-7xl px-4 py-20 text-center sm:px-6 lg:px-8">
-        <h1 className="text-2xl font-semibold text-primary">{t('errors.productNotFound', language)}</h1>
+        <SEO title={message} description={message} notFound />
+        <h1 className="text-2xl font-semibold text-primary">{message}</h1>
         <Button className="mt-6" asChild>
           <Link to="/shop">{t('cart.continueShopping', language)}</Link>
         </Button>
@@ -47,6 +51,11 @@ export function ProductDetails() {
     );
   }
   const related = getRelatedProducts(product, 4);
+  const name = getProductName(product, language);
+  const canonicalPath = productPath(product.slug);
+  const image = [product.primaryImage, ...product.images].find((candidate) =>
+    candidate !== '/images/site/fallback.svg' && publicImageUrl(candidate),
+  );
 
   const handleAddToCart = () => {
     addItem({ productId: product.id, color, size: product.sizes[0], quantity });
@@ -81,12 +90,25 @@ export function ProductDetails() {
 
   return (
     <div key={product.id}>
-      <SEO title={getProductName(product, language)} description={product.description} image={product.primaryImage || product.images[0]} />
+      <SEO
+        title={name}
+        description={product.description}
+        canonicalPath={canonicalPath}
+        image={image}
+        structuredData={{
+          '@context': 'https://schema.org',
+          '@type': 'Product',
+          name,
+          description: product.description,
+          image: publicImageUrl(image),
+          url: SITE_ORIGIN + canonicalPath,
+        }}
+      />
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-2">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-            <ProductGallery images={product.images} alt={getProductName(product, language)} />
+            <ProductGallery images={product.images} alt={name} />
             {product.images.some(image => image.startsWith('/images/products/photos/')) && (
               <p className="mt-2 text-sm text-text-secondary">
                 {language === 'fa' ? 'عکس نمونه برای نمایش سبک محصول' : 'Sample photo illustrating the product style'}
@@ -102,7 +124,7 @@ export function ProductDetails() {
           >
             <div className="mb-8">
               <div className="flex items-start justify-between gap-4">
-                <h1 className="text-2xl font-semibold text-primary md:text-3xl">{getProductName(product, language)}</h1>
+                <h1 className="text-2xl font-semibold text-primary md:text-3xl">{name}</h1>
                 <WishlistButton productId={product.id} size={22} />
               </div>
               <div className="mt-2">

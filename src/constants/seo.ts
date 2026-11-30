@@ -1,0 +1,53 @@
+import { ROUTES } from './routes.ts';
+
+export const SITE_ORIGIN = 'https://vyro-shop.ir';
+export const SITE_NAME = 'وایرو | VYRO';
+export const DEFAULT_SOCIAL_IMAGE = '/images/find-your-vibe-bg.png';
+
+export const PUBLIC_PAGE_PATHS = [
+  ROUTES.HOME,
+  ROUTES.SHOP,
+  ROUTES.HATS,
+  ROUTES.GLASSES,
+  ROUTES.STYLE_FINDER,
+  ROUTES.ABOUT,
+  ROUTES.CONTACT,
+  ROUTES.FAQ,
+  ROUTES.SHIPPING,
+  ROUTES.RETURNS,
+  ROUTES.PRIVACY,
+  ROUTES.TERMS,
+];
+
+const privatePaths = new Set<string>([
+  ROUTES.ADMIN,
+  ROUTES.CART,
+  ROUTES.CHECKOUT,
+  ROUTES.FORGOT_PASSWORD,
+  ROUTES.INVOICE.split('/:')[0],
+  ROUTES.LOGIN,
+  ROUTES.REGISTER,
+  ROUTES.SEARCH,
+  ROUTES.WISHLIST,
+]);
+
+export function isPrivatePath(pathname: string): boolean {
+  return privatePaths.has('/' + pathname.split('/')[1].toLowerCase());
+}
+
+export function productPath(slug: string): string {
+  return ROUTES.PRODUCT.replace(':slug', () => encodeURIComponent(slug));
+}
+
+export function publicImageUrl(image?: string): string | undefined {
+  if (!image) return undefined;
+
+  try {
+    const url = new URL(image, SITE_ORIGIN);
+    if (url.protocol === 'https:' && !url.username && !url.password) {
+      return url.href;
+    }
+  } catch {
+    return undefined;
+  }
+}

@@ -7,6 +7,7 @@ import { useLanguageStore } from '../stores/languageStore';
 import { useThemeStore, applyTheme } from '../stores/themeStore';
 import { getDirection } from '../lib/i18n';
 import { useImageStoreVersion } from '../hooks/useImageStoreVersion';
+import { isPrivatePath } from '../constants/seo';
 
 function PageLoader() {
   return (
@@ -67,6 +68,7 @@ function AnimatedRoutes() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
   const language = useLanguageStore((state) => state.language);
   const direction = getDirection(language);
   const theme = useThemeStore((state) => state.theme);
@@ -90,5 +92,10 @@ export default function App() {
     }
   }, [theme]);
 
-  return <AnimatedRoutes />;
+  return (
+    <>
+      {isPrivatePath(pathname) && <meta name="robots" content="noindex" />}
+      <AnimatedRoutes />
+    </>
+  );
 }

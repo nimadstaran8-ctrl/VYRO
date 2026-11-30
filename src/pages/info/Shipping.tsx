@@ -9,7 +9,9 @@ export function Shipping() {
     <>
       <SEO
         title={t('nav.shipping', language)}
-        description="VYRO shipping information. Delivery times, rates, and policies."
+        description={language === 'fa'
+          ? 'زمان و هزینهٔ ارسال سفارش‌های وایرو و شرایط تحویل را بررسی کنید.'
+          : "VYRO shipping information. Delivery times, rates, and policies."}
       />
       <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
         <h1 className="text-3xl font-semibold uppercase tracking-wider text-primary md:text-4xl">{t('info.shippingInfo', language)}</h1>

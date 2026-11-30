@@ -17,8 +17,10 @@ export function Glasses() {
   return (
     <>
       <SEO
-        title={t('nav.glasses', language)}
-        description="Shop premium glasses and sunglasses at VYRO."
+        title={language === 'fa' ? 'خرید عینک آفتابی و فریم عینک' : 'Shop Sunglasses and Frames'}
+        description={language === 'fa'
+          ? 'عینک آفتابی خلبانی، ورزشی و ویفرر و مدل‌های مختلف فریم عینک را در فروشگاه وایرو ببینید.'
+          : "Shop premium glasses and sunglasses at VYRO."}
       />
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="mb-12 text-center">

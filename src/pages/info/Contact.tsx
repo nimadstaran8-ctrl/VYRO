@@ -38,7 +38,9 @@ export function Contact() {
     <>
       <SEO
         title={t('nav.contact', language)}
-        description="Get in touch with VYRO. Questions, feedback, or support — we're here to help."
+        description={language === 'fa'
+          ? 'برای سؤال دربارهٔ خرید، پیگیری سفارش یا پشتیبانی با فروشگاه وایرو تماس بگیرید.'
+          : "Get in touch with VYRO. Questions, feedback, or support — we're here to help."}
       />
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="mb-12 text-center">

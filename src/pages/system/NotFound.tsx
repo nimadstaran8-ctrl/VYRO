@@ -25,6 +25,7 @@ export function NotFound() {
   return (
     <>
       <SEO
+        notFound
         title={content.seoTitle}
         description={content.seoDescription}
       />
