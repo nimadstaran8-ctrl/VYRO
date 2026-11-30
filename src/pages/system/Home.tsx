@@ -6,7 +6,6 @@ import { ProductGrid } from '../../components/product/ProductGrid';
 import { getFeaturedProducts } from '../../services/catalog/productService';
 import { useLanguageStore } from '../../stores/languageStore';
 import { t } from '../../lib/i18n';
-import { SITE_ORIGIN } from '../../constants/seo';
 
 export function Home() {
   const featured = getFeaturedProducts(4);
@@ -27,13 +26,6 @@ export function Home() {
         description={language === 'fa'
           ? 'انواع کلاه کپ، کلاه باکت، عینک آفتابی و فریم عینک را در فروشگاه وایرو ببینید و مدل مناسب استایل خود را پیدا کنید.'
           : 'Browse caps, bucket hats, sunglasses, and frames at VYRO and find a style that suits you.'}
-        structuredData={{
-          '@context': 'https://schema.org',
-          '@type': 'WebSite',
-          name: 'وایرو',
-          alternateName: ['VYRO', 'vyro-shop.ir'],
-          url: SITE_ORIGIN + '/',
-        }}
       />
 
       <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-black">

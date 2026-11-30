@@ -13,6 +13,11 @@ useLanguageStore.getState().setLanguage(language)
 document.documentElement.lang = language
 document.documentElement.dir = language === 'fa' ? 'rtl' : 'ltr'
 
+// Deployed client routes can receive the same initial HTML as the Persian homepage.
+if (window.location.pathname !== '/') {
+  document.querySelector('[data-site-identity]')?.remove()
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <HelmetProvider>
