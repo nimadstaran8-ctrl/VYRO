@@ -7,13 +7,14 @@ import { useCartStore } from '../../stores/cartStore';
 import { formatPrice } from '../../lib/format';
 import { useLanguageStore } from '../../stores/languageStore';
 import { t } from '../../lib/i18n';
+import { getShippingCostUSD } from '../../constants/shipping';
 
 export function Cart() {
   const { items, getSubtotal, clearCart } = useCartStore();
   const language = useLanguageStore((state) => state.language);
   const currency = language === 'fa' ? 'rial' : 'usd';
   const subtotal = getSubtotal();
-  const shipping = subtotal > 75 ? 0 : 6;
+  const shipping = getShippingCostUSD(subtotal);
   const total = subtotal + shipping;
 
   const content = {

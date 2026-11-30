@@ -2,6 +2,9 @@ import { ROUTES } from './routes.ts';
 
 export const SITE_ORIGIN = 'https://vyro-shop.ir';
 export const SITE_NAME = 'وایرو | VYRO';
+export const ORGANIZATION_ID = SITE_ORIGIN + '/#organization';
+export const SHIPPING_POLICY_ID = SITE_ORIGIN + ROUTES.SHIPPING + '#policy';
+export const RETURN_POLICY_ID = SITE_ORIGIN + ROUTES.RETURNS + '#policy';
 export const DEFAULT_SOCIAL_IMAGE = '/images/find-your-vibe-bg.png';
 
 export const PUBLIC_PAGE_PATHS = [

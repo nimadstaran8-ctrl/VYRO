@@ -17,7 +17,9 @@ import { useCartStore } from '../../stores/cartStore';
 import { useRecentlyViewedStore } from '../../stores/recentlyViewedStore';
 import { useLanguageStore } from '../../stores/languageStore';
 import { t } from '../../lib/i18n';
-import { productPath, publicImageUrl, SITE_ORIGIN } from '../../constants/seo';
+import {
+  ORGANIZATION_ID, productPath, publicImageUrl, RETURN_POLICY_ID, SHIPPING_POLICY_ID, SITE_ORIGIN,
+} from '../../constants/seo';
 import { convertUsdToRial, formatUsdPrice } from '../../services/currency';
 
 export function ProductDetails() {
@@ -55,6 +57,7 @@ export function ProductDetails() {
   const name = getProductName(product, language);
   const canonicalPath = productPath(product.slug);
   const productUrl = SITE_ORIGIN + canonicalPath;
+  const inStock = product.status !== 'out-of-stock' && product.stock > 0;
   const price = language === 'fa'
     ? convertUsdToRial(product.priceUSD)
     : Number(formatUsdPrice(product.priceUSD).replace(/[$,]/g, ''));
@@ -104,6 +107,8 @@ export function ProductDetails() {
           '@context': 'https://schema.org',
           '@type': 'Product',
           name,
+          sku: product.id,
+          brand: { '@type': 'Brand', name: 'VYRO' },
           description: product.description,
           image: publicImageUrl(image),
           url: productUrl,
@@ -112,6 +117,13 @@ export function ProductDetails() {
             url: productUrl,
             price,
             priceCurrency: language === 'fa' ? 'IRR' : 'USD',
+            availability: inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+            seller: { '@type': 'OnlineStore', '@id': ORGANIZATION_ID, name: 'VYRO' },
+            hasMerchantReturnPolicy: { '@id': RETURN_POLICY_ID },
+            shippingDetails: {
+              '@type': 'OfferShippingDetails',
+              hasShippingService: { '@id': SHIPPING_POLICY_ID },
+            },
           },
         } : undefined}
       />
@@ -144,6 +156,7 @@ export function ProductDetails() {
               <div className="mt-4">
                 <Price price={product.priceUSD} oldPrice={product.oldPriceUSD} size="lg" />
               </div>
+              {!inStock && <p className="mt-2 text-sm text-text-secondary">{t('product.outOfStock', language)}</p>}
               <p className="mt-4 text-text-secondary">{product.description}</p>
             </div>
 
@@ -177,11 +190,11 @@ export function ProductDetails() {
               </div>
 
               <div className="flex flex-col gap-3 pt-4 sm:flex-row">
-                <Button onClick={handleAddToCart} className="flex-1">
+                <Button onClick={handleAddToCart} disabled={!inStock} className="flex-1">
                   <ShoppingBag size={18} className="mr-2" />
                   {t('product.addToCart', language)}
                 </Button>
-                <Button variant="accent" onClick={handleBuyNow} className="flex-1">
+                <Button variant="accent" onClick={handleBuyNow} disabled={!inStock} className="flex-1">
                   <Zap size={18} className="mr-2" />
                   {t('product.buyNow', language)}
                 </Button>

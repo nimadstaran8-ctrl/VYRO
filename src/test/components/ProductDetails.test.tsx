@@ -108,20 +108,29 @@ it('replaces the default head and removes the canonical when a product is missin
     expect(JSON.parse(productData!.textContent!)).toMatchObject({
       '@type': 'Product',
       url: productUrl,
+      sku: product.id,
       offers: {
         '@type': 'Offer',
         url: productUrl,
         price: convertUsdToRial(product.priceUSD),
         priceCurrency: 'IRR',
+        availability: 'https://schema.org/InStock',
+        hasMerchantReturnPolicy: { '@id': 'https://vyro-shop.ir/returns#policy' },
+        shippingDetails: { hasShippingService: { '@id': 'https://vyro-shop.ir/shipping#policy' } },
       },
     });
 
+    initializeProducts([{ ...product, status: 'out-of-stock' }]);
     await act(async () => useLanguageStore.setState({ language: 'en' }));
     const englishData = document.querySelector('script[type="application/ld+json"]');
     expect(JSON.parse(englishData!.textContent!).offers).toMatchObject({
       price: product.priceUSD,
       priceCurrency: 'USD',
+      availability: 'https://schema.org/OutOfStock',
     });
+    const buyNowButton = [...container.querySelectorAll('button')]
+      .find((button) => button.textContent?.trim() === 'Buy Now');
+    expect(buyNowButton?.disabled).toBe(true);
 
     await act(async () => container.querySelector<HTMLAnchorElement>('#missing-product')!.click());
     expect(document.head.querySelector('link[rel="canonical"]')).toBeNull();

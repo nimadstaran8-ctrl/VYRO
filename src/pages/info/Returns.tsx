@@ -1,6 +1,8 @@
 import { SEO } from '../../components/ui/SEO';
 import { useLanguageStore } from '../../stores/languageStore';
 import { t } from '../../lib/i18n';
+import { ORGANIZATION_ID, RETURN_POLICY_ID, SITE_ORIGIN } from '../../constants/seo';
+import { ROUTES } from '../../constants/routes';
 
 export function Returns() {
   const language = useLanguageStore((state) => state.language);
@@ -31,6 +33,18 @@ export function Returns() {
       <SEO
         title={content.seoTitle}
         description={content.seoDescription}
+        structuredData={{
+          '@context': 'https://schema.org',
+          '@type': 'OnlineStore',
+          '@id': ORGANIZATION_ID,
+          name: 'VYRO',
+          url: SITE_ORIGIN + '/',
+          hasMerchantReturnPolicy: {
+            '@type': 'MerchantReturnPolicy',
+            '@id': RETURN_POLICY_ID,
+            merchantReturnLink: SITE_ORIGIN + ROUTES.RETURNS,
+          },
+        }}
       />
       <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
         <h1 className="text-3xl font-semibold uppercase tracking-wider text-primary md:text-4xl">{content.title}</h1>

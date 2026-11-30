@@ -9,6 +9,7 @@ import { CartItem } from './CartItem';
 import { Button } from '../../../components/ui/Button';
 import { useLanguageStore } from '../../../stores/languageStore';
 import { t } from '../../../lib/i18n';
+import { getShippingCostUSD } from '../../../constants/shipping';
 
 export function CartDrawer() {
   const { items, isOpen, closeCart, getSubtotal } = useCartStore();
@@ -18,7 +19,7 @@ export function CartDrawer() {
   useLockBodyScroll(isOpen);
 
   const subtotal = getSubtotal();
-  const shipping = subtotal > 75 ? 0 : 6;
+  const shipping = getShippingCostUSD(subtotal);
   const total = subtotal + shipping;
 
   return (

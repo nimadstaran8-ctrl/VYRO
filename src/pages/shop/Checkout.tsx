@@ -17,6 +17,7 @@ import {
 import { getPaymentSettings } from '../../services/settings';
 import { imageStorage, generateImageId, validateImageFile } from '../../features/admin/services/imageStorage';
 import type { Order } from '../../types/order';
+import { getShippingCostUSD } from '../../constants/shipping';
 
 interface FormData {
   firstName: string;
@@ -114,7 +115,7 @@ export function Checkout() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const subtotal = getSubtotal();
-  const shipping = subtotal > 75 ? 0 : 6;
+  const shipping = getShippingCostUSD(subtotal);
   const total = subtotal + shipping;
 
   const cardConfigured = paymentSettings.cardNumber.replace(/\D/g, '').length >= 13;
