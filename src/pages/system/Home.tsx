@@ -5,6 +5,7 @@ import { ProductGrid } from '../../components/product/ProductGrid';
 import { getFeaturedProducts } from '../../services/catalog/productService';
 import { useLanguageStore } from '../../stores/languageStore';
 import { t } from '../../lib/i18n';
+import { DEFAULT_SOCIAL_IMAGE } from '../../constants/seo';
 
 export function Home() {
   const featured = getFeaturedProducts(4);
@@ -28,7 +29,25 @@ export function Home() {
           : 'Browse caps, bucket hats, sunglasses, and frames at VYRO and find a style that suits you.'}
       />
 
-      <section className="home-hero relative flex min-h-screen items-center justify-center overflow-hidden">
+      <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-black">
+        <div className="absolute inset-0">
+          <picture className="block h-full">
+            <source
+              media="(max-width: 639px) and (max-aspect-ratio: 4/5)"
+              type="image/webp"
+              srcSet="/images/find-your-vibe-bg-mobile.webp"
+            />
+            <source type="image/webp" srcSet="/images/find-your-vibe-bg.webp" />
+            <img
+              src={DEFAULT_SOCIAL_IMAGE}
+              alt=""
+              fetchPriority="high"
+              className="h-full! w-full object-cover object-left sm:object-center"
+            />
+          </picture>
+          <div className="absolute inset-0 bg-black/55" />
+        </div>
+
         <div className="relative z-10 mx-auto max-w-5xl px-4 py-32 text-center sm:px-6 lg:px-8">
           <p className="mb-3 text-sm font-semibold tracking-widest text-white">
             {language === 'fa' && 'وایرو '}<bdi lang="en">VYRO</bdi>

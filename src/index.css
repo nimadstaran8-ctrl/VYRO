@@ -41,10 +41,6 @@ html {
   place-items: center;
   /* Reserve the same header space as the React layout without collapsing into body. */
   border-top: 5rem solid var(--color-background);
-}
-
-.home-preview,
-.home-hero {
   background: linear-gradient(rgb(0 0 0 / 55%), rgb(0 0 0 / 55%)),
     #000 url("/images/find-your-vibe-bg.jpg") left center / cover no-repeat;
   background-image: linear-gradient(rgb(0 0 0 / 55%), rgb(0 0 0 / 55%)),
@@ -53,15 +49,13 @@ html {
 }
 
 @media (min-width: 640px) {
-  .home-preview,
-  .home-hero {
+  .home-preview {
     background-position: center;
   }
 }
 
 @media (max-width: 639px) and (max-aspect-ratio: 4/5) {
-  .home-preview,
-  .home-hero {
+  .home-preview {
     background-image: linear-gradient(rgb(0 0 0 / 55%), rgb(0 0 0 / 55%)),
       image-set(url("/images/find-your-vibe-bg-mobile.webp") type("image/webp"), url("/images/find-your-vibe-bg.jpg") type("image/jpeg"));
   }

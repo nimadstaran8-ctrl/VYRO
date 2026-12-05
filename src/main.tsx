@@ -34,11 +34,11 @@ function renderStorefront() {
   )
 }
 
-const homeStyles = document.querySelector<HTMLLinkElement>('link[data-home-styles]')
-if (homeStyles?.media === 'not all') {
+const mobileStyles = document.querySelector<HTMLLinkElement>('link[data-mobile-styles]')
+if (mobileStyles?.media === 'not all' && !window.matchMedia('(min-width: 640px)').matches) {
   // Keep the immediately styled homepage visible until the app styles are ready.
-  homeStyles.addEventListener('load', renderStorefront, { once: true })
-  homeStyles.addEventListener('error', renderStorefront, { once: true })
+  mobileStyles.addEventListener('load', renderStorefront, { once: true })
+  mobileStyles.addEventListener('error', renderStorefront, { once: true })
 } else {
   renderStorefront()
 }
