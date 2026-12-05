@@ -1,0 +1,51 @@
+body {
+  margin: 0;
+}
+
+#initial-home {
+  box-sizing: border-box;
+  display: grid;
+  min-height: calc(100vh + 5rem);
+  place-items: center;
+  border-top: 5rem solid #f7f6f2;
+  background: linear-gradient(rgb(0 0 0 / 55%), rgb(0 0 0 / 55%)),
+    #000 url("/images/find-your-vibe-bg.jpg") left center / cover no-repeat;
+  background-image: linear-gradient(rgb(0 0 0 / 55%), rgb(0 0 0 / 55%)),
+    image-set(url("/images/find-your-vibe-bg.webp") type("image/webp"), url("/images/find-your-vibe-bg.jpg") type("image/jpeg"));
+  background-clip: padding-box;
+  color: #fff;
+  font-family: "Vazirmatn Variable", system-ui, sans-serif;
+  text-align: center;
+}
+
+#initial-home > div { padding: 8rem 1rem; }
+#initial-home h1 { margin: 0; font-size: 3rem; font-weight: 600; line-height: 1; letter-spacing: -.025em; text-transform: uppercase; }
+#initial-home p:first-child { margin: 0 0 .75rem; font-size: .875rem; font-weight: 600; line-height: 1.25rem; letter-spacing: .1em; }
+#initial-home p:last-of-type { max-width: 28rem; margin: 1.5rem auto 0; font-size: 1.125rem; line-height: 1.75rem; color: rgb(255 255 255 / 80%); }
+#initial-home nav { display: flex; flex-direction: column; align-items: center; gap: 1rem; margin-top: 2.5rem; }
+#initial-home a { padding: 1rem 2rem; border-radius: 9999px; font-size: .875rem; font-weight: 500; line-height: 1.25rem; letter-spacing: .025em; text-decoration: none; }
+#initial-home a:first-child { background: #d6ff3f; color: #111; }
+#initial-home a:last-child { border: 1px solid #fff; color: #fff; }
+
+@media (min-width: 640px) {
+  #initial-home { background-position: center; }
+  #initial-home > div { padding-inline: 1.5rem; }
+  #initial-home h1 { font-size: 4.5rem; }
+  #initial-home p:last-of-type { font-size: 1.25rem; }
+  #initial-home nav { flex-direction: row; justify-content: center; }
+}
+
+@media (min-width: 768px) {
+  #initial-home h1 { font-size: 6rem; }
+}
+
+@media (min-width: 1024px) {
+  #initial-home > div { padding-inline: 2rem; }
+}
+
+@media (max-width: 639px) and (max-aspect-ratio: 4/5) {
+  #initial-home {
+    background-image: linear-gradient(rgb(0 0 0 / 55%), rgb(0 0 0 / 55%)),
+      image-set(url("/images/find-your-vibe-bg-mobile.webp") type("image/webp"), url("/images/find-your-vibe-bg.jpg") type("image/jpeg"));
+  }
+}

@@ -10,22 +10,22 @@ import { products } from './src/data/mock/products.ts'
 // Update only when the homepage copy or search metadata changes materially.
 const HOME_CONTENT_LAST_MODIFIED = '2026-11-30T21:18:16+03:30'
 
-function mobileHomeStyles(): Plugin {
-  const critical = readFileSync(new URL('./src/styles/mobile-home-critical.css', import.meta.url), 'utf8')
+function homeStyles(): Plugin {
+  const critical = readFileSync(new URL('./src/styles/home-critical.css', import.meta.url), 'utf8')
 
   return {
-    name: 'vyro-mobile-home-styles',
+    name: 'vyro-home-styles',
     apply: 'build',
     transformIndexHtml: {
       order: 'post',
       handler(html) {
-        // The generated stylesheet still loads normally at desktop widths.
-        return html.replace(/<link rel="stylesheet"[^>]*href="([^"]+\.css)"[^>]*>/g, (link) => {
-          const desktop = link.replace('>', ' media="(min-width: 640px), print">')
-          const mobile = link.replace('>', ' media="not all" data-mobile-styles onload="this.media=\'not all and (min-width: 640px)\'" onerror="this.media=\'not all and (min-width: 640px)\'">')
-          const noScript = link.replace('>', ' media="not all and (min-width: 640px)">')
+        return html.replace(/<link rel="stylesheet"[^>]*href="[^"]+\.css"[^>]*>/, (link) => {
+          const deferred = link.replace('>', ' media="not all" data-home-styles onload="this.media=\'all\'" onerror="this.media=\'all\'">')
+          // Both entry documents can also be served as fallback HTML for client routes.
+          const homepagePaths = html.includes('<html lang="en"') ? ['/en/', '/en'] : ['/']
+          const enableOnOtherRoutes = `<script>if (!${JSON.stringify(homepagePaths)}.includes(location.pathname)) document.querySelector('[data-home-styles]').media = 'all';</script>`
 
-          return `<style>${critical}</style>\n    ${desktop}\n    ${mobile}\n    <noscript>${noScript}</noscript>`
+          return `<style>${critical}</style>\n    ${deferred}\n    ${enableOnOtherRoutes}\n    <noscript>${link}</noscript>`
         })
       },
     },
@@ -77,7 +77,7 @@ function searchFiles(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), mobileHomeStyles(), searchFiles()],
+  plugins: [react(), tailwindcss(), homeStyles(), searchFiles()],
   build: {
     rolldownOptions: {
       input: [
