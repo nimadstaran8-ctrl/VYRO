@@ -22,9 +22,10 @@ export function Home() {
   return (
     <>
       <SEO
-        title={language === 'fa' ? 'وایرو، فروشگاه کلاه و عینک آفتابی' : 'Hats, Caps and Sunglasses'}
+        brandFirst
+        title={language === 'fa' ? 'فروشگاه کلاه و عینک آفتابی' : 'Hats, Caps and Sunglasses'}
         description={language === 'fa'
-          ? 'انواع کلاه کپ، کلاه باکت، عینک آفتابی و فریم عینک را در فروشگاه وایرو ببینید و مدل مناسب استایل خود را پیدا کنید.'
+          ? 'وایرو (VYRO) فروشگاه آنلاین کلاه و عینک آفتابی است. مدل‌های کلاه کپ، کلاه باکت، عینک آفتابی و فریم عینک را ببینید.'
           : 'Browse caps, bucket hats, sunglasses, and frames at VYRO and find a style that suits you.'}
       />
 
@@ -48,7 +49,9 @@ export function Home() {
         </div>
 
         <div className="relative z-10 mx-auto max-w-5xl px-4 py-32 text-center sm:px-6 lg:px-8">
-          <p lang="en" className="mb-3 text-sm font-semibold tracking-widest text-white">VYRO</p>
+          <p className="mb-3 text-sm font-semibold tracking-widest text-white">
+            {language === 'fa' && 'وایرو '}<bdi lang="en">VYRO</bdi>
+          </p>
           <h1
             className="text-5xl font-semibold uppercase tracking-tight text-white sm:text-7xl md:text-8xl"
           >

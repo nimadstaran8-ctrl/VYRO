@@ -8,6 +8,7 @@ import {
 
 interface SEOProps {
   title: string;
+  brandFirst?: boolean;
   description: string;
   image?: string;
   canonicalPath?: string;
@@ -15,13 +16,14 @@ interface SEOProps {
   structuredData?: Record<string, unknown>;
 }
 
-export function SEO({ title, description, image, canonicalPath, notFound, structuredData }: SEOProps) {
+export function SEO({ title, brandFirst, description, image, canonicalPath, notFound, structuredData }: SEOProps) {
   const { pathname } = useLocation();
   const language = getSiteLanguage(useHref('/'));
   const path = canonicalPath ?? (pathname.replace(/\/+$/, '').toLowerCase() || '/');
   const privatePage = isPrivatePath(pathname);
   const canonical = !notFound && !privatePage ? SITE_ORIGIN + localizedPath(path, language) : undefined;
-  const fullTitle = `${title} | VYRO`;
+  const homepageBrand = language === 'fa' ? 'وایرو (VYRO)' : 'VYRO';
+  const fullTitle = brandFirst ? `${homepageBrand} | ${title}` : `${title} | VYRO`;
   const socialImage = publicImageUrl(image) ?? SITE_ORIGIN + DEFAULT_SOCIAL_IMAGE;
 
   // React 19 hoists metadata without replacing the initial HTML tags.

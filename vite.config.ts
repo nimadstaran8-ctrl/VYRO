@@ -8,7 +8,7 @@ import { ROUTES } from './src/constants/routes.ts'
 import { products } from './src/data/mock/products.ts'
 
 // Update only when the homepage copy or search metadata changes materially.
-const HOME_CONTENT_LAST_MODIFIED = '2026-11-30T21:18:16+03:30'
+const HOME_CONTENT_LAST_MODIFIED = '2026-12-05'
 
 function homeStyles(): Plugin {
   const critical = readFileSync(new URL('./src/styles/home-critical.css', import.meta.url), 'utf8')
