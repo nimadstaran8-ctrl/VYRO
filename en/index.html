@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>
       if (location.pathname === '/en/' || location.pathname === '/en') {
+        document.documentElement.classList.add('home-backdrop-visible');
         const hero = document.createElement('link');
         const image = matchMedia('(max-width: 639px) and (max-aspect-ratio: 4/5)').matches
           ? '/images/find-your-vibe-bg-mobile.webp'
@@ -24,6 +25,7 @@
     <title data-seo-default>VYRO | Hats, Caps and Sunglasses</title>
   </head>
   <body>
+    <div id="home-backdrop" aria-hidden="true"></div>
     <div id="root">
       <main id="initial-home" class="home-preview">
         <div class="relative z-10 mx-auto max-w-5xl px-4 py-32 text-center sm:px-6 lg:px-8">

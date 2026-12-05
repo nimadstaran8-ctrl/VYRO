@@ -1,4 +1,4 @@
-import { Suspense, useEffect } from 'react';
+import { Suspense, useEffect, useLayoutEffect } from 'react';
 import { Routes, Route, useHref, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import { Layout, PageTransition } from './routes/routeConfig';
@@ -74,6 +74,10 @@ export default function App() {
   const language = useLanguageStore((state) => state.language);
   const direction = getDirection(language);
   const theme = useThemeStore((state) => state.theme);
+
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle('home-backdrop-visible', pathname === ROUTES.HOME);
+  }, [pathname]);
 
   // Re-render the tree when local image stores hydrate or change so product
   // and media images resolve as soon as they are available.

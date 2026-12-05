@@ -2,6 +2,8 @@ body {
   margin: 0;
 }
 
+#home-backdrop { display: none; }
+
 #initial-home {
   box-sizing: border-box;
   display: grid;
@@ -33,6 +35,22 @@ body {
   #initial-home h1 { font-size: 4.5rem; }
   #initial-home p:last-of-type { font-size: 1.25rem; }
   #initial-home nav { flex-direction: row; justify-content: center; }
+
+  .home-backdrop-visible body { isolation: isolate; }
+  .home-backdrop-visible #home-backdrop {
+    display: block;
+    position: absolute;
+    z-index: -1;
+    inset: 5rem 0 auto;
+    height: 100vh;
+    background: linear-gradient(rgb(0 0 0 / 55%), rgb(0 0 0 / 55%)),
+      #000 url("/images/find-your-vibe-bg.jpg") center / cover no-repeat;
+    background-image: linear-gradient(rgb(0 0 0 / 55%), rgb(0 0 0 / 55%)),
+      image-set(url("/images/find-your-vibe-bg.webp") type("image/webp"), url("/images/find-your-vibe-bg.jpg") type("image/jpeg"));
+  }
+  .home-backdrop-visible #initial-home,
+  .home-backdrop-visible .home-hero { background: transparent; }
+  .home-backdrop-visible .storefront-layout { background-color: transparent; }
 }
 
 @media (min-width: 768px) {

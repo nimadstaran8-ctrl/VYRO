@@ -13,7 +13,7 @@ export function Layout() {
   }, [pathname]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <div className="storefront-layout flex min-h-screen flex-col bg-background">
       {!isAdminRoute && <Header />}
       <main className={isAdminRoute ? 'flex-1' : 'flex-1 pt-20'}>
         <Outlet />
