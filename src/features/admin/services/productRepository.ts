@@ -170,8 +170,13 @@ export class ProductRepository {
   }
 
   clear(): void {
-    this.cachedProducts = [];
-    this.saveProducts([]);
+    this.replaceAll([]);
+  }
+
+  replaceAll(products: Product[]): void {
+    // Keep the existing catalog available if the replacement cannot be saved.
+    setStorageData({ products, version: STORAGE_VERSION });
+    this.cachedProducts = [...products];
   }
 
   reload(): void {

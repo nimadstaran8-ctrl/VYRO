@@ -51,34 +51,20 @@ function isStorefrontVisible(product: Product): boolean {
 
 function initializeProductData(): void {
   if (initialized) return;
-  
+
   const storedProducts = productRepository.getAll();
-  if (storedProducts.length > 0) {
-    const hasExternalUrls = storedProducts.some(p => 
-      p.images.some(isExternalUrl) || (p.primaryImage && isExternalUrl(p.primaryImage))
-    );
-    
-    if (hasExternalUrls) {
-      productRepository.clear();
-      productData = mockProducts.map(p => ({
-        ...p,
-        primaryImage: p.primaryImage || p.images[0] || '',
-      }));
-      productData.forEach(p => productRepository.add(p));
-    } else {
-      productData = storedProducts.map(p => ({
-        ...p,
-        primaryImage: p.primaryImage || p.images[0] || '',
-      }));
-    }
-  } else {
-    productData = mockProducts.map(p => ({
-      ...p,
-      primaryImage: p.primaryImage || p.images[0] || '',
-    }));
-    productRepository.clear();
-    productData.forEach(p => productRepository.add(p));
+  const needsDefaultCatalog = storedProducts.length === 0 || storedProducts.some(product =>
+    product.images.some(isExternalUrl) ||
+    (product.primaryImage && isExternalUrl(product.primaryImage))
+  );
+  const catalog = (needsDefaultCatalog ? mockProducts : storedProducts).map(product => ({
+    ...product,
+    primaryImage: product.primaryImage || product.images[0] || '',
+  }));
+  if (needsDefaultCatalog) {
+    productRepository.replaceAll(catalog);
   }
+  productData = catalog;
   initialized = true;
 }
 

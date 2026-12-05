@@ -87,6 +87,7 @@ export class ImageStorage {
    * synchronously from the cache afterwards.
    */
   private async hydrate(): Promise<void> {
+    const previousSize = this.cache.size;
     try {
       const db = await this.getDb();
       const tx = db.transaction(STORE_NAME, 'readonly');
@@ -106,7 +107,7 @@ export class ImageStorage {
       this.available = false;
     }
 
-    notifyImageStoreChanged();
+    if (this.cache.size !== previousSize) notifyImageStoreChanged();
   }
 
   private async migrateLegacyImages(db: IDBDatabase): Promise<void> {
@@ -154,7 +155,6 @@ export class ImageStorage {
           this.cache.set(record.id, { url: URL.createObjectURL(record.blob), size: record.size });
         }
         await transactionDone(tx);
-        notifyImageStoreChanged();
       }
 
       localStorage.removeItem(LEGACY_STORAGE_KEY);

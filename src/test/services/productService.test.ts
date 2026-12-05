@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { products } from '../../data/mock/products';
 import { productRepository } from '../../features/admin/services/productRepository';
 import {
@@ -16,6 +16,25 @@ import {
 import type { Filters } from '../../types';
 
 describe('Product Service', () => {
+  it('saves the full default catalog in one write on first visit', () => {
+    const key = 'vyro_product_repository';
+    const previousCatalog = localStorage.getItem(key);
+    localStorage.removeItem(key);
+    productRepository.reload();
+    const write = vi.spyOn(Storage.prototype, 'setItem');
+
+    try {
+      expect(getProducts().length).toBeGreaterThan(0);
+      expect(write.mock.calls.filter(([storageKey]) => storageKey === key)).toHaveLength(1);
+      expect(JSON.parse(localStorage.getItem(key)!).products).toHaveLength(products.length);
+    } finally {
+      write.mockRestore();
+      if (previousCatalog === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, previousCatalog);
+      productRepository.reload();
+    }
+  });
+
   it.each([1, 2])('removes legacy default images from storage version %s', (version) => {
     const storageKey = 'vyro_product_repository';
     const originalStorage = localStorage.getItem(storageKey);
