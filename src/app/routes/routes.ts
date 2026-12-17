@@ -13,6 +13,7 @@ const HatSizeGuide = lazy(() => import('../../pages/info/BuyingGuides').then(m =
 const FrameGuide = lazy(() => import('../../pages/info/BuyingGuides').then(m => ({ default: m.FrameGuide })));
 const ProductDetails = lazy(() => import('../../pages/shop/ProductDetails').then(m => ({ default: m.ProductDetails })));
 const StyleFinder = lazy(() => import('../../pages/shop/StyleFinder').then(m => ({ default: m.StyleFinder })));
+const ShoppingAssistant = lazy(() => import('../../pages/shop/ShoppingAssistant').then(m => ({ default: m.ShoppingAssistant })));
 const Wishlist = lazy(() => import('../../pages/shop/Wishlist').then(m => ({ default: m.Wishlist })));
 const Cart = lazy(() => import('../../pages/shop/Cart').then(m => ({ default: m.Cart })));
 const Checkout = lazy(() => import('../../pages/shop/Checkout').then(m => ({ default: m.Checkout })));
@@ -84,6 +85,7 @@ export const routeConfig: RouteConfig[] = [
   { path: ROUTES.FRAME_GUIDE, Element: FrameGuide },
   { path: ROUTES.PRODUCT, Element: ProductDetails },
   { path: ROUTES.STYLE_FINDER, Element: StyleFinder },
+  { path: ROUTES.SHOPPING_ASSISTANT, Element: ShoppingAssistant },
   { path: ROUTES.WISHLIST, Element: Wishlist },
   { path: ROUTES.CART, Element: Cart },
   { path: ROUTES.CHECKOUT, Element: userGuard(Checkout) },

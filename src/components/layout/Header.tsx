@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, Search, Heart, User, LogOut, LayoutDashboard } from 'lucide-react';
+import { Menu, X, Search, Heart, User, LogOut, LayoutDashboard, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useScrollPosition } from '../../hooks/useScrollPosition';
 import { useLockBodyScroll } from '../../hooks/useLockBodyScroll';
@@ -21,6 +21,7 @@ const navLinks = [
   { label: 'nav.hats', href: '/hats' },
   { label: 'nav.glasses', href: '/glasses' },
   { label: 'nav.styleFinder', href: '/style-finder' },
+  { label: 'nav.shoppingAssistant', href: ROUTES.SHOPPING_ASSISTANT, icon: Sparkles },
 ];
 
 export function Header() {
@@ -62,17 +63,18 @@ export function Header() {
 
           {/* Desktop navigation */}
           <nav className="hidden items-center gap-8 lg:flex">
-            {navLinks.map((link) => (
+            {navLinks.map(({ label, href, icon: Icon }) => (
               <Link
-                key={link.href}
-                to={link.href}
+                key={href}
+                to={href}
                 className={cn(
-                  'relative text-sm font-medium text-primary transition-colors hover:text-text-secondary',
-                  location.pathname === link.href && 'text-primary'
+                  'relative whitespace-nowrap text-sm font-medium text-primary transition-colors hover:text-text-secondary',
+                  Icon && 'inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-3 py-1.5'
                 )}
               >
-                {t(link.label, language)}
-                {location.pathname === link.href && (
+                {Icon && <Icon size={15} aria-hidden="true" />}
+                {t(label, language)}
+                {location.pathname === href && (
                   <motion.span
                     layoutId="header-underline"
                     className="absolute -bottom-1 left-0 right-0 h-0.5 bg-primary"
@@ -184,14 +186,18 @@ export function Header() {
                 </button>
               </div>
               <nav className="flex flex-col p-6">
-                {navLinks.map((link) => (
+                {navLinks.map(({ label, href, icon: Icon }) => (
                   <Link
-                    key={link.href}
-                    to={link.href}
+                    key={href}
+                    to={href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="border-b border-border py-4 text-lg font-medium text-primary transition-colors hover:text-text-secondary"
+                    className={cn(
+                      'border-b border-border py-4 text-lg font-medium text-primary transition-colors hover:text-text-secondary',
+                      Icon && 'mt-3 flex items-center gap-2 rounded-xl border border-accent/40 bg-accent/10 px-3'
+                    )}
                   >
-                    {t(link.label, language)}
+                    {Icon && <Icon size={18} aria-hidden="true" />}
+                    {t(label, language)}
                   </Link>
                 ))}
               </nav>

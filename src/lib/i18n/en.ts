@@ -52,6 +52,7 @@ export const en = {
     hats: 'Hats',
     glasses: 'Glasses',
     styleFinder: 'Style Finder',
+    shoppingAssistant: 'Shopping Assistant',
     wishlist: 'Wishlist',
     cart: 'Cart',
     checkout: 'Checkout',

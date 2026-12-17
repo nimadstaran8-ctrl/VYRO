@@ -4,32 +4,28 @@ import { ProductGrid } from '../../../components/product/ProductGrid';
 import { ROUTES } from '../../../constants/routes';
 import type { Language } from '../../../lib/i18n';
 import { getProducts } from '../../../services/catalog/productService';
+import { faceShapeFrames } from '../services/faceShapeFrames';
 
 const shapes = {
   round: {
     fa: { label: 'گرد', clue: 'گونه‌های پهن و خط فک نرم', advice: 'فریم‌های زاویه‌دار مثل ویفرر به خطوط نرم صورت تعریف بیشتری می‌دهند.' },
     en: { label: 'Round', clue: 'Wide cheeks and a soft jawline', advice: 'Angular frames like wayfarers add definition to softer contours.' },
-    frames: ['wayfarer', 'rectangular', 'square', 'clubmaster'],
   },
   square: {
     fa: { label: 'مربعی', clue: 'پیشانی و فک هم‌عرض با زاویه‌های مشخص', advice: 'فریم‌های گرد، بیضی و خلبانی زاویه‌های خط فک را نرم‌تر نشان می‌دهند.' },
     en: { label: 'Square', clue: 'A broad forehead and a defined jaw', advice: 'Round, oval and aviator frames soften the angles of a defined jaw.' },
-    frames: ['round', 'oval', 'aviator'],
   },
   oval: {
     fa: { label: 'بیضی', clue: 'صورت کشیده‌تر با فک ملایم و باریک‌تر', advice: 'ویفرر، فریم گرد و مدل خلبانی نقطه‌های شروع خوبی‌اند. عرض فریم را با عرض صورتت مقایسه کن.' },
     en: { label: 'Oval', clue: 'A longer face with a gently tapered jaw', advice: 'Try wayfarers, round frames or aviators. Compare the frame width with the width of your face.' },
-    frames: ['wayfarer', 'round', 'aviator'],
   },
   heart: {
     fa: { label: 'قلبی', clue: 'پیشانی پهن‌تر و چانهٔ باریک', advice: 'فریم‌های گرد و بیضی یا مدل خلبانی با قاب باریک، ظاهر ملایم‌تری دارند.' },
     en: { label: 'Heart', clue: 'A wider forehead and a narrow chin', advice: 'Try round or oval frames or slim aviators for a softer look.' },
-    frames: ['aviator', 'oval', 'round'],
   },
   unsure: {
     fa: { label: 'مطمئن نیستم', clue: 'چند فرم مختلف را مقایسه کن', advice: 'چند مدل با فرم متفاوت را کنار هم ببین و از فریمی شروع کن که بیشتر به سلیقه‌ات می‌خورد.' },
     en: { label: 'I’m not sure', clue: 'Compare a few frame shapes', advice: 'Compare a few different shapes and start with the one you like best.' },
-    frames: ['wayfarer', 'round', 'aviator', 'clubmaster'],
   },
 };
 
@@ -57,14 +53,14 @@ export function FaceShapeFinder({ language }: { language: Language }) {
   const [selected, setSelected] = useState<FaceShape>();
   const labels = copy[language];
   const match = selected ? shapes[selected] : undefined;
-  const products = match
+  const products = selected
     ? getProducts()
         .filter((product) => product.category === 'glasses'
           && product.status !== 'out-of-stock'
           && product.stock > 0)
         .map((product) => {
           const tags = product.tags.map((tag) => tag.trim().toLowerCase());
-          return { product, rank: match.frames.findIndex((frame) => tags.includes(frame)) };
+          return { product, rank: faceShapeFrames[selected].findIndex((frame) => tags.includes(frame)) };
         })
         .filter(({ rank }) => rank >= 0)
         .sort((a, b) => a.rank - b.rank)

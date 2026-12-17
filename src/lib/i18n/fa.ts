@@ -52,6 +52,7 @@ export const fa = {
     hats: 'کلاه‌ها',
     glasses: 'عینک‌ها',
     styleFinder: 'یافتن استایل',
+    shoppingAssistant: 'دستیار خرید',
     wishlist: 'علاقه‌مندی‌ها',
     cart: 'سبد خرید',
     checkout: 'پرداخت',

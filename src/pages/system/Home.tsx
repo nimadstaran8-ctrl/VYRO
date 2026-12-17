@@ -6,6 +6,7 @@ import { getFeaturedProducts } from '../../services/catalog/productService';
 import { useLanguageStore } from '../../stores/languageStore';
 import { t } from '../../lib/i18n';
 import { DEFAULT_SOCIAL_IMAGE } from '../../constants/seo';
+import { ROUTES } from '../../constants/routes';
 
 export function Home() {
   const featured = getFeaturedProducts(4);
@@ -63,13 +64,16 @@ export function Home() {
             {heroText.subtitle}
           </p>
           <div
-            className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
+            className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row sm:flex-wrap"
           >
             <Button variant="accent" size="lg" asChild>
               <Link to="/shop">{t('common.browseAll', language)}</Link>
             </Button>
             <Button variant="outline" size="lg" className="border-white text-white hover:bg-white hover:text-black" asChild>
               <Link to="/style-finder">{t('nav.styleFinder', language)}</Link>
+            </Button>
+            <Button variant="outline" size="lg" className="border-white bg-white/15 text-white hover:bg-white hover:text-black" asChild>
+              <Link to={ROUTES.SHOPPING_ASSISTANT}>{t('nav.shoppingAssistant', language)}</Link>
             </Button>
           </div>
         </div>

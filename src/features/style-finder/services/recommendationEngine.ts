@@ -105,7 +105,7 @@ function getProductOccasionHints(product: Product): Occasion[] {
   return Array.from(combined);
 }
 
-function matchesOccasion(product: Product, occasion: Occasion | undefined): boolean {
+export function matchesOccasion(product: Product, occasion: Occasion | undefined): boolean {
   if (!occasion) return false;
   return getProductOccasionHints(product).includes(occasion);
 }

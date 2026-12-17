@@ -7,6 +7,7 @@ export const ROUTES = {
   FRAME_GUIDE: '/guides/frames-by-face-shape',
   PRODUCT: '/product/:slug',
   STYLE_FINDER: '/style-finder',
+  SHOPPING_ASSISTANT: '/shopping-assistant',
   WISHLIST: '/wishlist',
   CART: '/cart',
   CHECKOUT: '/checkout',
