@@ -18,14 +18,32 @@ if ($branch -ne 'main') {
     throw 'Switch to the local main branch before deploying.'
 }
 
-$changes = Invoke-Git status --porcelain --untracked-files=normal
-if ($changes) {
-    throw 'The working tree has local changes. Commit the intended changes and clean up the working tree before deploying.'
-}
-
 $origin = Invoke-Git remote get-url --push --all origin
 if (@($origin).Count -ne 1 -or $origin -notmatch '^(https://github\.com/|git@github\.com:|ssh://git@github\.com/)nimadstaran8-ctrl/VYRO(\.git)?/?$') {
     throw 'The push URL for origin must point to nimadstaran8-ctrl/VYRO on GitHub.'
+}
+
+$changes = Invoke-Git status --porcelain --untracked-files=all
+if ($changes) {
+    Write-Host 'Review the files that will be included in this deployment:'
+    $changes | ForEach-Object { Write-Host "  $_" }
+    $message = Read-Host 'Enter a commit message to include all listed changes and publish, or press Enter to cancel'
+    if ([string]::IsNullOrWhiteSpace($message)) {
+        Write-Host 'Publishing canceled.'
+        return
+    }
+
+    $currentChanges = Invoke-Git status --porcelain --untracked-files=all
+    if (($changes -join "`n") -cne ($currentChanges -join "`n")) {
+        throw 'The file list changed while awaiting confirmation. Run publish again to review the updated list.'
+    }
+
+    Invoke-Git add --all
+    Invoke-Git commit --message $message.Trim()
+}
+
+if (Invoke-Git status --porcelain --untracked-files=normal) {
+    throw 'There are still pending changes after committing. Review git status before publishing.'
 }
 
 $commit = Invoke-Git rev-parse HEAD
