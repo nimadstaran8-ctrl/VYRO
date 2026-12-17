@@ -1,8 +1,8 @@
-import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { useEffect, useRef } from 'react';
 import { ArrowLeft, ArrowRight, RefreshCw, Sparkles, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useStyleFinderStore } from '../store/styleFinderStore';
-import type { Budget, Occasion, ShoppingFor } from '../types';
+import { STYLE_FINDER_STEP_COUNT, useStyleFinderStore } from '../store/styleFinderStore';
+import type { Occasion, ShoppingFor, StyleFinderAnswers } from '../types';
 import { getProductById } from '../../../services/catalog/productService';
 import { getAIStylistSettings } from '../../../services/settings/settingsService';
 import { Button } from '../../../components/ui/Button';
@@ -10,10 +10,7 @@ import { AIStylistRecommendationCard } from './AIStylistRecommendationCard';
 import { OutfitSetCard } from './OutfitSetCard';
 import { useLanguageStore } from '../../../stores/languageStore';
 import { t } from '../../../lib/i18n';
-import { getBudgetRange, getRelaxationHintMessage } from '../services/recommendationEngine';
-import type { StyleFinderAnswers } from '../types';
-import { calculateRialFromUsd } from '../../../config/currency';
-import { getUsdToTomanRate, subscribeToCurrency } from '../../../services/currency';
+import { getRelaxationHintMessage } from '../services/recommendationEngine';
 import { STYLES, COLORS } from '../../../constants/product';
 import type { Color, Style } from '../../../types';
 
@@ -42,30 +39,12 @@ const colorLabels = (lang: 'fa' | 'en'): Record<Color, string> => ({
   Gold: lang === 'fa' ? 'طلایی' : 'Gold',
 });
 
-const budgetOptions: Budget[] = ['under-30', '30-60', '60-100', '100-plus'];
-
-function formatBudget(budget: Budget, language: 'fa' | 'en', rate: number): string {
-  const [min, max] = getBudgetRange(budget);
-  const numberFormat = new Intl.NumberFormat(language === 'fa' ? 'fa-IR' : 'en-US');
-  const rial = (usd: number) => numberFormat.format(calculateRialFromUsd(usd, rate));
-
-  if (budget === 'under-30') {
-    return language === 'fa' ? `زیر ${rial(max)} ریال` : `Under ${rial(max)} IRR`;
-  }
-  if (budget === '100-plus') {
-    return language === 'fa' ? `${rial(min)} ریال و بیشتر` : `${rial(min)} IRR and above`;
-  }
-  return language === 'fa' ? `${rial(min)} تا ${rial(max)} ریال` : `${rial(min)}–${rial(max)} IRR`;
-}
-
 const occasions = (lang: 'fa' | 'en'): { value: Occasion; label: string }[] => [
   { value: 'everyday', label: lang === 'fa' ? 'روزمره' : 'Everyday' },
   { value: 'travel', label: lang === 'fa' ? 'سفر' : 'Travel' },
   { value: 'outdoor', label: lang === 'fa' ? 'فضای باز' : 'Outdoor' },
   { value: 'special', label: lang === 'fa' ? 'مناسبت خاص' : 'Special Occasions' },
 ];
-
-const STEP_COUNT = 5;
 
 export function StyleFinder() {
   const {
@@ -77,7 +56,6 @@ export function StyleFinder() {
     setStyle,
     setShoppingFor,
     toggleColor,
-    setBudget,
     setOccasion,
     nextStep,
     prevStep,
@@ -87,8 +65,9 @@ export function StyleFinder() {
   } = useStyleFinderStore();
 
   const language = useLanguageStore((state) => state.language);
-  const rate = useSyncExternalStore(subscribeToCurrency, getUsdToTomanRate, getUsdToTomanRate);
   const aiSettings = getAIStylistSettings();
+  const isLastStep = step === STYLE_FINDER_STEP_COUNT - 1;
+  const isShowingResults = step === STYLE_FINDER_STEP_COUNT;
 
   const isAdvancingRef = useRef(false);
 
@@ -104,20 +83,15 @@ export function StyleFinder() {
     if (isAdvancingRef.current) return;
     isAdvancingRef.current = true;
     setter(value);
-    if (step === STEP_COUNT - 1) {
-      findMatches();
-    }
-    goToStep(step + 1);
+    handleNext();
   }
 
-  const handleNext = () => {
-    if (step === STEP_COUNT - 1) {
+  function handleNext() {
+    if (isLastStep) {
       findMatches();
-      nextStep();
-    } else {
-      nextStep();
     }
-  };
+    nextStep();
+  }
 
   const handleReset = () => {
     reset();
@@ -126,16 +100,14 @@ export function StyleFinder() {
   const canProceed =
     (step === 0 && answers.style) ||
     (step === 1 && answers.shoppingFor) ||
-    (step === 2) ||
-    (step === 3) ||
-    (step === 4 && answers.budget);
+    step === 2 ||
+    isLastStep;
 
   const stepTitles = [
     t('aiStylist.yourStyle', language),
     t('aiStylist.whatShoppingFor', language),
     t('aiStylist.chooseColors', language),
     t('aiStylist.chooseOccasion', language),
-    t('aiStylist.yourBudget', language),
   ];
 
   const visibleStyles = STYLES.filter((s) => aiSettings.enabledStyles.includes(s.value));
@@ -150,7 +122,7 @@ export function StyleFinder() {
 
       <div className="relative z-10 mb-8 flex items-center justify-between">
         <div className="flex gap-1.5">
-          {Array.from({ length: STEP_COUNT }).map((_, i) => (
+          {Array.from({ length: STYLE_FINDER_STEP_COUNT }).map((_, i) => (
             <button
               key={i}
               type="button"
@@ -166,7 +138,7 @@ export function StyleFinder() {
           ))}
         </div>
         <span className="text-xs font-medium uppercase tracking-wider text-text-secondary dark:rounded-full dark:bg-white/40 dark:px-3 dark:py-1 dark:text-slate-950 dark:[text-shadow:0_1px_2px_#fff] dark:backdrop-blur-md">
-          {t('common.step', language)} {step + 1} {t('common.of', language)} {STEP_COUNT}
+          {t('common.step', language)} {Math.min(step + 1, STYLE_FINDER_STEP_COUNT)} {t('common.of', language)} {STYLE_FINDER_STEP_COUNT}
         </span>
       </div>
 
@@ -231,22 +203,7 @@ export function StyleFinder() {
           </Step>
         )}
 
-        {step === 4 && (
-          <Step key="step4" title={stepTitles[4]} subtitle={t('aiStylist.budgetSubtitle', language)}>
-            <div className="grid grid-cols-2 gap-3">
-              {budgetOptions.map((budget) => (
-                <OptionCard
-                  key={budget}
-                  label={formatBudget(budget, language, rate)}
-                  selected={answers.budget === budget}
-                  onClick={() => handleSingleSelect(setBudget, budget)}
-                />
-              ))}
-            </div>
-          </Step>
-        )}
-
-        {step === 5 && (
+        {isShowingResults && (
           <motion.div
             key="results"
             initial={{ opacity: 0, y: 16 }}
@@ -254,11 +211,7 @@ export function StyleFinder() {
             exit={{ opacity: 0, y: -16 }}
             className="relative z-10 dark:rounded-2xl dark:bg-surface/50 dark:p-4 dark:backdrop-blur-md dark:backdrop-brightness-75 sm:dark:p-6"
           >
-            <ResultsHeader
-              answers={answers}
-              language={language}
-              budgetLabel={answers.budget ? formatBudget(answers.budget, language, rate) : undefined}
-            />
+            <ResultsHeader answers={answers} language={language} />
 
             {relaxationHints.length > 0 && (
               <div className="mb-6 rounded-xl border border-amber-400/20 bg-amber-950/20 p-4">
@@ -334,7 +287,7 @@ export function StyleFinder() {
         )}
       </AnimatePresence>
 
-      {step < 5 && (
+      {!isShowingResults && (
         <div className="relative z-10 mt-8 flex items-center justify-between">
           <button
             type="button"
@@ -346,8 +299,8 @@ export function StyleFinder() {
             {t('common.back', language)}
           </button>
           <Button onClick={handleNext} disabled={!canProceed} variant="accent">
-            {step === STEP_COUNT - 1 ? t('styleFinder.findMyMatch', language) : t('common.next', language)}
-            {step !== STEP_COUNT - 1 && (
+            {isLastStep ? t('styleFinder.findMyMatch', language) : t('common.next', language)}
+            {!isLastStep && (
               <ArrowRight size={16} className="ltr:ml-2 rtl:mr-2 rtl:rotate-180" />
             )}
           </Button>
@@ -411,11 +364,9 @@ function OptionCard({
 function ResultsHeader({
   answers,
   language,
-  budgetLabel,
 }: {
   answers: StyleFinderAnswers;
   language: 'fa' | 'en';
-  budgetLabel?: string;
 }) {
   const styleLabel = answers.style ? styleLabels(language)[answers.style] : undefined;
   const shoppingLabel = answers.shoppingFor
@@ -441,7 +392,6 @@ function ResultsHeader({
         {styleLabel && <Tag label={styleLabel} />}
         {shoppingLabel && <Tag label={shoppingLabel} />}
         {occasionLabel && <Tag label={occasionLabel} />}
-        {budgetLabel && <Tag label={budgetLabel} />}
         {answers.colors.map((color) => (
           <Tag key={color} label={colorLabels(language)[color]} />
         ))}

@@ -401,8 +401,6 @@ export const en = {
     colorsSubtitle: 'Choose colors you like to wear (optional).',
     chooseOccasion: 'Intended use',
     occasionSubtitle: 'What occasion is this for? (optional)',
-    yourBudget: 'Budget range',
-    budgetSubtitle: 'Select the budget range you have in mind.',
     resultsSubtitle: 'These recommendations are built from your real selections and the VYRO product catalog.',
     coordinatedSets: 'Coordinated sets',
     completeSet: 'Complete set',

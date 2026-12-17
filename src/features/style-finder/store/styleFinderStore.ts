@@ -15,6 +15,8 @@ import type {
 } from '../types';
 import type { Color, Style } from '../../../types';
 
+export const STYLE_FINDER_STEP_COUNT = 4;
+
 interface StyleFinderState {
   answers: StyleFinderAnswers;
   step: number;
@@ -58,9 +60,9 @@ export const useStyleFinderStore = create<StyleFinderState>((set, get) => ({
   setBudget: (budget) => set((state) => ({ answers: { ...state.answers, budget } })),
   setOccasion: (occasion) => set((state) => ({ answers: { ...state.answers, occasion } })),
 
-  nextStep: () => set((state) => ({ step: Math.min(state.step + 1, 5) })),
+  nextStep: () => set((state) => ({ step: Math.min(state.step + 1, STYLE_FINDER_STEP_COUNT) })),
   prevStep: () => set((state) => ({ step: Math.max(state.step - 1, 0) })),
-  goToStep: (step) => set(() => ({ step: Math.max(0, Math.min(step, 5)) })),
+  goToStep: (step) => set(() => ({ step: Math.max(0, Math.min(step, STYLE_FINDER_STEP_COUNT)) })),
 
   reset: () =>
     set({

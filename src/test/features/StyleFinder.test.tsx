@@ -2,10 +2,10 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { act, type ReactNode } from 'react';
+import { MemoryRouter } from 'react-router-dom';
 import { StyleFinder } from '../../features/style-finder/components/StyleFinder';
 import { useStyleFinderStore } from '../../features/style-finder/store/styleFinderStore';
 import { useLanguageStore } from '../../stores/languageStore';
-import { getUsdToTomanRate, setUsdToTomanRate } from '../../services/currency';
 
 (globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -105,25 +105,33 @@ describe('StyleFinder component', () => {
     expect(selectedButton?.textContent).toBe('Streetwear');
   });
 
-  it('updates the Persian rial budget options when the store rate changes', async () => {
-    const originalRate = getUsdToTomanRate();
-    try {
+  it.each([
+    ['Everyday', 'everyday'],
+    ['Find My Match', undefined],
+  ] as const)(
+    'shows results directly from intended use when clicking %s',
+    async (label, occasion) => {
       await act(async () => {
-        useLanguageStore.setState({ language: 'fa' });
-        useStyleFinderStore.getState().goToStep(4);
-        setUsdToTomanRate(200_000);
+        useStyleFinderStore.getState().goToStep(3);
         root = createRoot(container);
-        root.render(createElement(StyleFinder));
+        root.render(createElement(MemoryRouter, null, createElement(StyleFinder)));
       });
-      expect(container.textContent).toContain('۶۰٬۰۰۰٬۰۰۰ ریال');
 
-      await act(async () => setUsdToTomanRate(230_000));
-      expect(container.textContent).toContain('۶۹٬۰۰۰٬۰۰۰ ریال');
-      expect(container.textContent).not.toContain('دلار');
-    } finally {
-      await act(async () => setUsdToTomanRate(originalRate));
+      expect(container.textContent).toContain('Step 4 of 4');
+      expect(container.textContent).toContain('Intended use');
+
+      const option = Array.from(container.querySelectorAll('button')).find(
+        (button) => button.textContent === label
+      );
+      expect(option).toBeDefined();
+      await act(async () => option!.click());
+
+      expect(useStyleFinderStore.getState().answers.occasion).toBe(occasion);
+      expect(container.textContent).toContain('We Found Your Vibe');
+      expect(container.textContent).not.toContain('Budget range');
+      expect(container.textContent).toContain('Step 4 of 4');
     }
-  });
+  );
 
   it('allows multiple selections on the colors step without advancing', async () => {
     await act(async () => {
