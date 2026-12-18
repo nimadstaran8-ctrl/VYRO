@@ -9,6 +9,7 @@ import { getDirection } from '../lib/i18n';
 import { useImageStoreVersion } from '../hooks/useImageStoreVersion';
 import { getSiteLanguage, isPrivatePath } from '../constants/seo';
 import { ROUTES } from '../constants/routes';
+import { StartupReady } from './startupLoader';
 
 function PageLoader() {
   return (
@@ -43,8 +44,9 @@ function renderRoutes(routes: RouteWithChildren[], parentPath = '') {
         key={path}
         path={fullPath}
         element={
-          path === ROUTES.HOME ? <Element /> : <Suspense fallback={<PageLoader />}>
+          path === ROUTES.HOME ? <><Element /><StartupReady /></> : <Suspense fallback={<PageLoader />}>
             <Element />
+            <StartupReady />
           </Suspense>
         }
       />

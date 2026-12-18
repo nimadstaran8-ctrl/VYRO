@@ -10,6 +10,56 @@ import { products } from './src/data/mock/products.ts'
 // Update only when the homepage copy or search metadata changes materially.
 const HOME_CONTENT_LAST_MODIFIED = '2026-12-05'
 
+function startupLoader(): Plugin {
+  const styles = readFileSync(new URL('./src/styles/startup-loader.css', import.meta.url), 'utf8')
+  const depth = Array.from({ length: 12 }, (_, index) =>
+    `<span class="vyro-startup-depth" style="--logo-depth: -${(12 - index) * 2}px">VYRO</span>`
+  ).join('')
+
+  return {
+    name: 'vyro-startup-loader',
+    transformIndexHtml(html) {
+      return html
+        .replace('</head>', `<style>${styles}</style></head>`)
+        .replace('<body>', `<body>
+          <div id="vyro-startup-loader" role="status" hidden>
+            <div class="vyro-startup-stage" aria-hidden="true">
+              <div class="vyro-startup-logo">${depth}<span class="vyro-startup-face">VYRO</span></div>
+              <div class="vyro-startup-progress"></div>
+            </div>
+          </div>`)
+        .replace('</body>', `<script>
+          (() => {
+            const loader = document.getElementById('vyro-startup-loader');
+            const root = document.getElementById('root');
+            const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const english = /^\\/en(?:\\/|$)/.test(location.pathname);
+            loader.setAttribute('aria-label', english ? 'Loading VYRO' : 'در حال بارگذاری وایرو');
+            loader.hidden = false;
+            root.inert = true;
+            const start = performance.now();
+            let finished = false;
+            function reveal() {
+              if (finished) return;
+              finished = true;
+              clearTimeout(fallback);
+              document.removeEventListener('vyro:startup-ready', ready);
+              loader.setAttribute('data-leaving', '');
+              root.inert = false;
+              setTimeout(() => loader.remove(), reducedMotion ? 0 : 360);
+            }
+            function ready() {
+              const remaining = reducedMotion ? 0 : Math.max(0, 1300 - (performance.now() - start));
+              setTimeout(reveal, remaining);
+            }
+            const fallback = setTimeout(reveal, 8000);
+            document.addEventListener('vyro:startup-ready', ready, { once: true });
+          })();
+        </script></body>`)
+    },
+  }
+}
+
 function mobileHomeStyles(): Plugin {
   const critical = readFileSync(new URL('./src/styles/mobile-home-critical.css', import.meta.url), 'utf8')
 
@@ -77,7 +127,7 @@ function searchFiles(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), mobileHomeStyles(), searchFiles()],
+  plugins: [react(), tailwindcss(), startupLoader(), mobileHomeStyles(), searchFiles()],
   build: {
     rolldownOptions: {
       input: [
