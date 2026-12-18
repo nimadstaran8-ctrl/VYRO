@@ -13,7 +13,7 @@ const HOME_CONTENT_LAST_MODIFIED = '2026-12-05'
 function startupLoader(): Plugin {
   const styles = readFileSync(new URL('./src/styles/startup-loader.css', import.meta.url), 'utf8')
   const depth = Array.from({ length: 12 }, (_, index) =>
-    `<span class="vyro-startup-depth" style="--logo-depth: -${(12 - index) * 2}px">VYRO</span>`
+    `<span class="vyro-startup-depth" style="--logo-depth: -${(12 - index) * 2}px; --logo-light: ${15 + index * 6}%">VYRO</span>`
   ).join('')
 
   return {
@@ -24,7 +24,10 @@ function startupLoader(): Plugin {
         .replace('<body>', `<body>
           <div id="vyro-startup-loader" role="status" hidden>
             <div class="vyro-startup-stage" aria-hidden="true">
-              <div class="vyro-startup-logo">${depth}<span class="vyro-startup-face">VYRO</span></div>
+              <div class="vyro-startup-scene">
+                <div class="vyro-startup-orbit"></div>
+                <div class="vyro-startup-logo">${depth}<span class="vyro-startup-face">VYRO</span></div>
+              </div>
               <div class="vyro-startup-progress"></div>
             </div>
           </div>`)
@@ -49,7 +52,7 @@ function startupLoader(): Plugin {
               setTimeout(() => loader.remove(), reducedMotion ? 0 : 360);
             }
             function ready() {
-              const remaining = reducedMotion ? 0 : Math.max(0, 1300 - (performance.now() - start));
+              const remaining = reducedMotion ? 0 : Math.max(0, 1500 - (performance.now() - start));
               setTimeout(reveal, remaining);
             }
             const fallback = setTimeout(reveal, 8000);

@@ -7,7 +7,7 @@
   overflow: hidden;
   isolation: isolate;
   background:
-    radial-gradient(ellipse at 50% 43%, #26310b 0%, #14190c 28%, #10110e 52%, #0a0a0a 85%);
+    radial-gradient(ellipse at 50% 42%, #303b12 0%, #181d10 32%, #0d0f0b 58%, #080909 90%);
   color: #d6ff3f;
   opacity: 1;
   transition: opacity 360ms ease, visibility 360ms ease;
@@ -30,8 +30,59 @@ html:has(#vyro-startup-loader:not([hidden]):not([data-leaving])) {
 .vyro-startup-stage {
   display: grid;
   justify-items: center;
-  gap: clamp(2.5rem, 8vh, 5rem);
-  perspective: 700px;
+  gap: clamp(1.7rem, 4.5vh, 3rem);
+}
+
+.vyro-startup-scene {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(94vw, 48rem);
+  aspect-ratio: 1.65;
+  perspective: 850px;
+  isolation: isolate;
+}
+
+.vyro-startup-scene::before {
+  content: '';
+  position: absolute;
+  width: 68%;
+  height: 16%;
+  bottom: 17%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #b6e52b43 0%, #7490181c 38%, transparent 75%);
+  filter: blur(9px);
+  pointer-events: none;
+}
+
+.vyro-startup-orbit {
+  position: absolute;
+  width: 84%;
+  aspect-ratio: 1;
+  border: 1px solid #d6ff3f1c;
+  border-radius: 50%;
+  transform: rotate(-17deg) scaleY(0.55);
+  pointer-events: none;
+}
+
+.vyro-startup-orbit::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: 2px solid transparent;
+  border-top-color: #e7ff8f;
+  border-right-color: #b6e52b66;
+  border-radius: inherit;
+  filter: drop-shadow(0 0 7px #c9ff4f);
+  animation: vyro-startup-orbit 1.65s cubic-bezier(0.2, 0.6, 0.3, 1) both;
+}
+
+.vyro-startup-orbit::after {
+  content: '';
+  position: absolute;
+  inset: 9%;
+  border: 1px solid #d6ff3f14;
+  border-radius: inherit;
 }
 
 .vyro-startup-logo {
@@ -40,10 +91,10 @@ html:has(#vyro-startup-loader:not([hidden]):not([data-leaving])) {
   place-items: center;
   direction: ltr;
   transform-style: preserve-3d;
-  font: 900 clamp(4.5rem, 16vw, 11rem) / 0.9 Arial, Helvetica, sans-serif;
+  font: 900 clamp(4.8rem, 19.5vw, 12.5rem) / 0.9 Arial, Helvetica, sans-serif;
   letter-spacing: -0.075em;
   padding-inline-end: 0.075em;
-  animation: vyro-startup-turn 1250ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  animation: vyro-startup-turn 1450ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
 .vyro-startup-depth,
@@ -53,32 +104,32 @@ html:has(#vyro-startup-loader:not([hidden]):not([data-leaving])) {
 }
 
 .vyro-startup-depth {
-  color: #728b1e;
-  -webkit-text-stroke: 0.75px #93b326;
+  color: color-mix(in srgb, #a4c02c var(--logo-light), #26320a);
+  -webkit-text-stroke: 0.55px #789720;
   transform: translateZ(var(--logo-depth));
 }
 
 .vyro-startup-depth:first-child {
-  filter: drop-shadow(0 10px 24px #000b);
+  filter: drop-shadow(0 14px 18px #000c);
 }
 
 .vyro-startup-face {
   position: relative;
   color: #d6ff3f;
-  background: linear-gradient(160deg, #f8ffcc 0%, #ebff82 25%, #d6ff3f 48%, #9dbd24 100%);
+  background: linear-gradient(158deg, #ffffe8 0%, #edffa4 18%, #d6ff3f 43%, #abc826 50%, #e9ff91 53%, #d6ff3f 71%, #a8c727 100%);
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: 0.7px #e2ff88;
+  -webkit-text-stroke: 0.85px #edffb0;
   transform: translateZ(0);
 }
 
 .vyro-startup-progress {
   direction: ltr;
-  width: min(38vw, 9.5rem);
+  width: min(38vw, 11rem);
   height: 2px;
   overflow: hidden;
   border-radius: 999px;
-  background: #d6ff3f26;
+  background: #d6ff3f22;
 }
 
 .vyro-startup-progress::after {
@@ -87,16 +138,20 @@ html:has(#vyro-startup-loader:not([hidden]):not([data-leaving])) {
   width: 48%;
   height: 100%;
   border-radius: inherit;
-  background: #d6ff3f;
+  background: linear-gradient(90deg, transparent, #d6ff3f 45%, #f5ffc7 85%, transparent);
   box-shadow: 0 0 12px #d6ff3f;
-  animation: vyro-startup-scan 1.1s ease-in-out infinite;
+  animation: vyro-startup-scan 1.3s ease-in-out infinite;
 }
 
 @keyframes vyro-startup-turn {
-  0% { opacity: 0; transform: translateY(14px) rotateX(25deg) rotateY(-48deg) scale(0.87); }
-  35% { opacity: 1; }
-  70% { transform: translateY(0) rotateX(12deg) rotateY(18deg) scale(1.02); }
-  100% { opacity: 1; transform: rotateX(12deg) rotateY(-15deg) scale(1); }
+  0% { transform: translateY(8px) rotateX(22deg) rotateY(-52deg) scale(0.84); }
+  62% { transform: rotateX(10deg) rotateY(29deg) scale(1.025); }
+  100% { transform: rotateX(11deg) rotateY(-19deg) scale(1); }
+}
+
+@keyframes vyro-startup-orbit {
+  from { opacity: 0.35; transform: rotate(-105deg); }
+  to { opacity: 0.9; transform: rotate(65deg); }
 }
 
 @keyframes vyro-startup-scan {
@@ -106,6 +161,13 @@ html:has(#vyro-startup-loader:not([hidden]):not([data-leaving])) {
 
 @media (prefers-reduced-motion: reduce) {
   #vyro-startup-loader { transition: none; }
-  .vyro-startup-logo { animation: none; transform: rotateX(12deg) rotateY(-15deg); }
+  .vyro-startup-logo { animation: none; transform: rotateX(11deg) rotateY(-19deg); }
+  .vyro-startup-orbit::before { animation: none; transform: rotate(65deg); }
   .vyro-startup-progress::after { animation: none; width: 100%; }
+}
+
+@media (max-height: 430px) and (orientation: landscape) {
+  .vyro-startup-scene { width: min(66vw, 28rem); }
+  .vyro-startup-logo { font-size: clamp(4rem, 12vw, 7rem); }
+  .vyro-startup-stage { gap: 1rem; }
 }
