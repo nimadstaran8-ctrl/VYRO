@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, Search, Heart, User, LogOut, LayoutDashboard, Sparkles } from 'lucide-react';
+import { Menu, X, Search, Heart, User, LogOut, LayoutDashboard, Sparkles, ShoppingBag, Glasses, Compass, createLucideIcon } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useScrollPosition } from '../../hooks/useScrollPosition';
 import { useLockBodyScroll } from '../../hooks/useLockBodyScroll';
@@ -16,11 +16,17 @@ import { cn } from '../../lib/utils';
 import { t } from '../../lib/i18n';
 import { ROUTES } from '../../constants/routes';
 
+const BaseballCap = createLucideIcon('BaseballCap', [
+  ['path', { d: 'M3 16v-3a8 8 0 0 1 16 0v3H3Z', key: 'crown' }],
+  ['path', { d: 'M3 16h16l3 2c-2 2-6 2-10 0l-3-2', key: 'brim' }],
+  ['path', { d: 'M11 5c2 2 3 6 3 11', key: 'seam' }],
+]);
+
 const navLinks = [
-  { label: 'nav.shop', href: '/shop' },
-  { label: 'nav.hats', href: '/hats' },
-  { label: 'nav.glasses', href: '/glasses' },
-  { label: 'nav.styleFinder', href: '/style-finder' },
+  { label: 'nav.shop', href: '/shop', icon: ShoppingBag },
+  { label: 'nav.hats', href: '/hats', icon: BaseballCap },
+  { label: 'nav.glasses', href: '/glasses', icon: Glasses },
+  { label: 'nav.styleFinder', href: '/style-finder', icon: Compass },
   { label: 'nav.shoppingAssistant', href: ROUTES.SHOPPING_ASSISTANT, icon: Sparkles },
 ];
 
@@ -69,10 +75,10 @@ export function Header() {
                 to={href}
                 className={cn(
                   'relative whitespace-nowrap text-sm font-medium text-primary transition-colors hover:text-text-secondary',
-                  Icon && 'inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-3 py-1.5'
+                  href === ROUTES.SHOPPING_ASSISTANT && 'inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-3 py-1.5'
                 )}
               >
-                {Icon && <Icon size={15} aria-hidden="true" />}
+                {href === ROUTES.SHOPPING_ASSISTANT && <Icon size={15} aria-hidden="true" />}
                 {t(label, language)}
                 {location.pathname === href && (
                   <motion.span
@@ -192,11 +198,11 @@ export function Header() {
                     to={href}
                     onClick={() => setMobileMenuOpen(false)}
                     className={cn(
-                      'border-b border-border py-4 text-lg font-medium text-primary transition-colors hover:text-text-secondary',
-                      Icon && 'mt-3 flex items-center gap-2 rounded-xl border border-accent/40 bg-accent/10 px-3'
+                      'flex items-center gap-3 border-b border-border px-3 py-4 text-base font-medium text-primary transition-colors hover:text-text-secondary',
+                      href === ROUTES.SHOPPING_ASSISTANT && 'mt-3 rounded-xl border border-accent/40 bg-accent/10'
                     )}
                   >
-                    {Icon && <Icon size={18} aria-hidden="true" />}
+                    <Icon size={18} className="shrink-0" aria-hidden="true" />
                     {t(label, language)}
                   </Link>
                 ))}
