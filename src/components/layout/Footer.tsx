@@ -34,16 +34,18 @@ interface SocialLinkProps {
   label: string;
   children: ReactNode;
   phone?: boolean;
+  className?: string;
 }
 
-function SocialLink({ url, label, children, phone = false }: SocialLinkProps) {
+function SocialLink({ url, label, children, phone = false, className }: SocialLinkProps) {
   const number = phone ? normalizeFooterPhone(url) : null;
   const href = phone ? (number ? `tel:${number}` : null) : (isValidExternalUrl(url) ? url : null);
+  const baseClassName = 'flex h-11 w-11 items-center justify-center rounded-2xl shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary dark:focus-visible:ring-offset-surface';
 
   if (!href) {
     return (
       <span
-        className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white/40"
+        className={`${baseClassName} bg-white/10 text-white/40`}
         role="img"
         aria-label={label}
         title={phone ? label : `${label} URL is not configured`}
@@ -58,7 +60,7 @@ function SocialLink({ url, label, children, phone = false }: SocialLinkProps) {
       href={href}
       target={phone ? undefined : '_blank'}
       rel={phone ? undefined : 'noopener noreferrer'}
-      className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-accent hover:text-on-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary dark:focus-visible:ring-offset-surface"
+      className={`${baseClassName} ${className ?? 'bg-white/10 text-white hover:bg-accent hover:text-on-accent'}`}
       aria-label={label}
     >
       {children}
@@ -111,20 +113,29 @@ export function Footer() {
                 : 'Find Your Vibe. Premium hats and sunglasses designed for individuals who see style as part of their identity.'}
             </p>
             <div className="mt-6 flex flex-wrap gap-4">
-              <SocialLink url={social.instagram} label="Instagram">
+              <SocialLink
+                url={social.instagram}
+                label="Instagram"
+                className="bg-gradient-to-br from-[#833ab4] via-[#fd1d1d] to-[#fcb045] text-white"
+              >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
                   <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                   <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
                 </svg>
               </SocialLink>
-              <SocialLink url={social.eitaa} label="Eitaa">
+              <SocialLink url={social.eitaa} label="Eitaa" className="bg-[#168de2] text-white">
                 <EitaaIcon />
               </SocialLink>
-              <SocialLink url={social.telegram} label="Telegram">
+              <SocialLink url={social.telegram} label="Telegram" className="bg-[#229ed9] text-white">
                 <Send size={18} />
               </SocialLink>
-              <SocialLink url={social.phone} label={language === 'fa' ? 'تماس تلفنی' : 'Phone call'} phone>
+              <SocialLink
+                url={social.phone}
+                label={language === 'fa' ? 'تماس تلفنی' : 'Phone call'}
+                phone
+                className="bg-accent text-on-accent"
+              >
                 <Phone size={18} aria-hidden="true" />
               </SocialLink>
             </div>

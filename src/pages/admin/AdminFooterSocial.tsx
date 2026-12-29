@@ -15,6 +15,7 @@ interface PlatformConfig {
   key: SocialPlatform;
   label: string;
   icon: React.ReactNode;
+  color: string;
 }
 
 function isValidHttpsUrl(value: string): boolean {
@@ -62,21 +63,25 @@ export function AdminFooterSocial() {
           <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
         </svg>
       ),
+      color: 'bg-gradient-to-br from-[#833ab4] via-[#fd1d1d] to-[#fcb045] text-white',
     },
     {
       key: 'eitaa',
       label: language === 'fa' ? 'ایتا' : 'Eitaa',
       icon: <EitaaIcon />,
+      color: 'bg-[#168de2] text-white',
     },
     {
       key: 'telegram',
       label: language === 'fa' ? 'تلگرام' : 'Telegram',
       icon: <Send size={18} />,
+      color: 'bg-[#229ed9] text-white',
     },
     {
       key: 'phone',
       label: fa ? 'شماره تلفن فوتر' : 'Footer phone number',
       icon: <Phone size={18} aria-hidden="true" />,
+      color: 'bg-accent text-on-accent',
     },
   ];
 
@@ -203,9 +208,9 @@ export function AdminFooterSocial() {
           <p className="mb-4 text-sm text-text-secondary">{content.requiredHttps}</p>
 
           <div className="space-y-4">
-            {platforms.map(({ key, label, icon }) => (
+            {platforms.map(({ key, label, icon, color }) => (
               <div key={key} className="flex items-start gap-3">
-                <div className="mt-3 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <div className={`mt-3 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl shadow-sm ${color}`}>
                   {icon}
                 </div>
                 <div className="flex-1">
