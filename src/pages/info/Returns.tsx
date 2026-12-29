@@ -1,5 +1,4 @@
 import { SEO } from '../../components/ui/SEO';
-import { getSiteName } from '../../services/settings';
 import { useLanguageStore } from '../../stores/languageStore';
 import { t } from '../../lib/i18n';
 import { ORGANIZATION_ID, RETURN_POLICY_ID, SITE_ORIGIN } from '../../constants/seo';
@@ -38,7 +37,7 @@ export function Returns() {
           '@context': 'https://schema.org',
           '@type': 'OnlineStore',
           '@id': ORGANIZATION_ID,
-          name: getSiteName(),
+          name: 'VYRO',
           url: SITE_ORIGIN + '/',
           hasMerchantReturnPolicy: {
             '@type': 'MerchantReturnPolicy',

@@ -5,7 +5,6 @@ import { ROUTES } from '../../../constants/routes';
 import type { Language } from '../../../lib/i18n';
 import { getProducts } from '../../../services/catalog/productService';
 import { faceShapeFrames } from '../services/faceShapeFrames';
-import { getSiteName } from '../../../services/settings';
 
 const shapes = {
   round: {
@@ -52,11 +51,7 @@ const copy = {
 
 export function FaceShapeFinder({ language }: { language: Language }) {
   const [selected, setSelected] = useState<FaceShape>();
-  const siteName = getSiteName();
-  const labels = {
-    ...copy[language],
-    prompt: copy[language].prompt.replaceAll('VYRO', siteName).replaceAll('وایرو', siteName),
-  };
+  const labels = copy[language];
   const match = selected ? shapes[selected] : undefined;
   const products = selected
     ? getProducts()

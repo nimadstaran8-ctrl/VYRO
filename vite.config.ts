@@ -37,15 +37,6 @@ function startupLoader(): Plugin {
             const root = document.getElementById('root');
             const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
             const english = /^\\/en(?:\\/|$)/.test(location.pathname);
-            let siteName = 'VYRO';
-            try {
-              const stored = JSON.parse(localStorage.getItem('vyro_settings') || '{}');
-              if (typeof stored.store?.storeName === 'string' && stored.store.storeName.trim()) {
-                siteName = stored.store.storeName.trim();
-              }
-            } catch {}
-            document.querySelectorAll('[data-site-name], #vyro-startup-loader .vyro-startup-face, #vyro-startup-loader .vyro-startup-depth')
-              .forEach((element) => { element.textContent = siteName; });
             loader.setAttribute('aria-label', english ? 'Loading VYRO' : 'در حال بارگذاری وایرو');
             loader.hidden = false;
             root.inert = true;

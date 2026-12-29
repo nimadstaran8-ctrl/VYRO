@@ -37,13 +37,7 @@ export function AdminSettings() {
   const handleSave = () => {
     setIsSaving(true);
 
-    const storeResult = updateStoreSettings(settings.store);
-    if (!storeResult.success) {
-      setIsSaving(false);
-      setSaveMessage(language === 'fa' ? 'نام سایت نمی‌تواند خالی باشد' : 'Site name is required');
-      setTimeout(() => setSaveMessage(null), 3000);
-      return;
-    }
+    updateStoreSettings(settings.store);
     updateLanguageSettings(settings.language);
     updatePaymentSettings(settings.payment);
     updateAIStylistSettings(settings.aiStylist);
@@ -143,30 +137,15 @@ export function AdminSettings() {
           <div className="mb-4 flex items-center gap-2">
             <Globe className="h-5 w-5 text-primary" />
             <h2 className="text-lg font-semibold text-primary">
-              {language === 'fa' ? 'نام سایت' : 'Site name'}
-            </h2>
-          </div>
-          <p className="mb-4 text-sm text-text-secondary">
-            {language === 'fa'
-              ? 'این نام در لوگوی سایت، عنوان تب، فوتر، فاکتور و لودینگ نمایش داده می‌شود.'
-              : 'This name appears in the logo, browser title, footer, invoices, and startup loader.'}
-          </p>
-          <Input
-            label={language === 'fa' ? 'نام سایت' : 'Site name'}
-            value={settings.store.storeName}
-            onChange={(e) => updateStore('storeName', e.target.value)}
-            required
-          />
-        </div>
-
-        <div className="bg-surface rounded-2xl p-6 shadow-sm">
-          <div className="mb-4 flex items-center gap-2">
-            <Globe className="h-5 w-5 text-primary" />
-            <h2 className="text-lg font-semibold text-primary">
               {language === 'fa' ? 'عمومی' : 'General'}
             </h2>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
+            <Input
+              label={language === 'fa' ? 'نام فروشگاه' : 'Store Name'}
+              value={settings.store.storeName}
+              onChange={(e) => updateStore('storeName', e.target.value)}
+            />
             <Input
               label={language === 'fa' ? 'ایمیل فروشگاه' : 'Store Email'}
               type="email"

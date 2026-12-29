@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X, Search, Heart, User, LogOut, LayoutDashboard, Sparkles, ShoppingBag, Glasses, Compass, createLucideIcon } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -15,7 +15,6 @@ import { useLanguageStore } from '../../stores/languageStore';
 import { cn } from '../../lib/utils';
 import { t } from '../../lib/i18n';
 import { ROUTES } from '../../constants/routes';
-import { getSiteName, SETTINGS_UPDATED_EVENT } from '../../services/settings';
 
 const BaseballCap = createLucideIcon('BaseballCap', [
   ['path', { d: 'M3 16v-3a8 8 0 0 1 16 0v3H3Z', key: 'crown' }],
@@ -41,17 +40,6 @@ export function Header() {
   const language = useLanguageStore((state) => state.language);
   const session = useUserSession();
   const adminSession = useAdminSession();
-  const [siteName, setSiteName] = useState(getSiteName);
-
-  useEffect(() => {
-    const refreshSiteName = () => setSiteName(getSiteName());
-    window.addEventListener(SETTINGS_UPDATED_EVENT, refreshSiteName);
-    window.addEventListener('storage', refreshSiteName);
-    return () => {
-      window.removeEventListener(SETTINGS_UPDATED_EVENT, refreshSiteName);
-      window.removeEventListener('storage', refreshSiteName);
-    };
-  }, []);
 
   useLockBodyScroll(mobileMenuOpen);
 
@@ -67,7 +55,7 @@ export function Header() {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-2 sm:px-6 lg:px-8 rtl:max-w-none rtl:ps-2">
           <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <Link to="/" className="text-2xl font-bold tracking-tight text-primary md:text-3xl">
-              {siteName}
+              VYRO
             </Link>
             <button
               type="button"
@@ -192,7 +180,7 @@ export function Header() {
             >
               <div className="flex items-center justify-between border-b border-border px-6 py-4">
                 <Link to="/" onClick={() => setMobileMenuOpen(false)} className="text-2xl font-bold text-primary">
-                  {siteName}
+                  VYRO
                 </Link>
                 <button
                   type="button"

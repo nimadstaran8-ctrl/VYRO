@@ -1,6 +1,5 @@
 import { fa } from './fa';
 import { en } from './en';
-import { getSiteName } from '../../services/settings/settingsService';
 
 export type Language = 'fa' | 'en';
 
@@ -18,9 +17,7 @@ export function t(key: string, lang: Language = 'en'): string {
     }
   }
   
-  if (typeof value !== 'string') return key;
-  const siteName = getSiteName();
-  return value.replaceAll('VYRO', siteName).replaceAll('وایرو', siteName);
+  return typeof value === 'string' ? value : key;
 }
 
 export function getDirection(lang: Language): 'rtl' | 'ltr' {

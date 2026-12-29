@@ -8,7 +8,7 @@ import { useLanguageStore } from '../../stores/languageStore';
 import type { Language } from '../../lib/i18n';
 import { getOrderById } from '../../services/orders';
 import { formatProductPrice } from '../../services/currency';
-import { getPaymentSettings, getSiteName } from '../../services/settings';
+import { getPaymentSettings } from '../../services/settings';
 import { getOrderStatusLabel, getOrderStatusColor } from '../../lib/orderStatus';
 
 function formatOrderDate(date: string, language: Language): string {
@@ -96,9 +96,9 @@ export function Invoice() {
           {/* Header */}
           <div className="flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <p className="text-2xl font-bold text-primary">{getSiteName()}</p>
+              <p className="text-2xl font-bold text-primary">VYRO</p>
               <p className="mt-1 text-sm text-text-secondary">
-                {content.soldBy}: {paymentSettings.cardHolder || getSiteName()}
+                {content.soldBy}: {paymentSettings.cardHolder || 'VYRO'}
               </p>
             </div>
             <div className="sm:text-end">
