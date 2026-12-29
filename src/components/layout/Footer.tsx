@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom';
-import { MessageCircle, Phone, Send } from 'lucide-react';
+import { Phone, Send } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import { useLanguageStore } from '../../stores/languageStore';
 import { t } from '../../lib/i18n';
 import { normalizeFooterPhone } from '../../services/settings';
 import { readStorefrontFooter } from '../../services/settings/storefrontFooter';
+import { EitaaIcon } from '../ui/EitaaIcon';
 
 const footerLinks = (lang: string) => [
   { label: t('nav.shop', lang as 'fa' | 'en'), href: '/shop' },
@@ -118,7 +119,7 @@ export function Footer() {
                 </svg>
               </SocialLink>
               <SocialLink url={social.eitaa} label="Eitaa">
-                <MessageCircle size={18} />
+                <EitaaIcon />
               </SocialLink>
               <SocialLink url={social.telegram} label="Telegram">
                 <Send size={18} />

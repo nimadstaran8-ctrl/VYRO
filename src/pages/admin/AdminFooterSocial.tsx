@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { MessageCircle, Phone, Save, RotateCcw, Send } from 'lucide-react';
+import { Phone, Save, RotateCcw, Send } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
@@ -7,6 +7,7 @@ import { useLanguageStore } from '../../stores/languageStore';
 import { type Language } from '../../lib/i18n';
 import { getSocialSettings, normalizeFooterPhone, type SocialSettings } from '../../services/settings';
 import { defaultFooter, readStorefrontFooter, saveStorefrontFooter } from '../../services/settings/storefrontFooter';
+import { EitaaIcon } from '../../components/ui/EitaaIcon';
 
 type SocialPlatform = keyof SocialSettings;
 
@@ -65,7 +66,7 @@ export function AdminFooterSocial() {
     {
       key: 'eitaa',
       label: language === 'fa' ? 'ایتا' : 'Eitaa',
-      icon: <MessageCircle size={18} />,
+      icon: <EitaaIcon />,
     },
     {
       key: 'telegram',
