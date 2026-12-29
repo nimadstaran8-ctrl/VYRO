@@ -16,7 +16,7 @@ describe('Settings Service - Social Links', () => {
       const social = service.getSocialSettings();
 
       expect(social.instagram).toBe('https://www.instagram.com/nima_mk7338/');
-      expect(social.tiktok).toBe('https://www.tiktok.com/@nima53102');
+      expect(social.eitaa).toBe('https://eitaa.com/FreakConfig');
       expect(social.telegram).toBe('https://t.me/FreakConfig');
     });
 
@@ -26,7 +26,7 @@ describe('Settings Service - Social Links', () => {
         JSON.stringify({
           social: {
             instagram: 'https://www.instagram.com/test/',
-            tiktok: 'https://www.tiktok.com/@test',
+            eitaa: 'https://eitaa.com/test',
             telegram: 'https://t.me/test',
           },
         })
@@ -36,7 +36,7 @@ describe('Settings Service - Social Links', () => {
       const social = service.getSocialSettings();
 
       expect(social.instagram).toBe('https://www.instagram.com/test/');
-      expect(social.tiktok).toBe('https://www.tiktok.com/@test');
+      expect(social.eitaa).toBe('https://eitaa.com/test');
       expect(social.telegram).toBe('https://t.me/test');
     });
 
@@ -47,7 +47,7 @@ describe('Settings Service - Social Links', () => {
       const social = service.getSocialSettings();
 
       expect(social.instagram).toBe('https://www.instagram.com/nima_mk7338/');
-      expect(social.tiktok).toBe('https://www.tiktok.com/@nima53102');
+      expect(social.eitaa).toBe('https://eitaa.com/FreakConfig');
       expect(social.telegram).toBe('https://t.me/FreakConfig');
     });
 
@@ -63,7 +63,7 @@ describe('Settings Service - Social Links', () => {
       const social = service.getSocialSettings();
 
       expect(social.instagram).toBe('https://www.instagram.com/nima_mk7338/');
-      expect(social.tiktok).toBe('https://www.tiktok.com/@nima53102');
+      expect(social.eitaa).toBe('https://eitaa.com/FreakConfig');
       expect(social.telegram).toBe('https://t.me/FreakConfig');
     });
   });
@@ -74,7 +74,7 @@ describe('Settings Service - Social Links', () => {
 
       const result = service.updateSocialSettings({
         instagram: 'https://www.instagram.com/nima_mk7338/',
-        tiktok: 'https://www.tiktok.com/@nima53102',
+        eitaa: 'https://eitaa.com/FreakConfig',
         telegram: 'https://t.me/FreakConfig',
       });
 
@@ -82,13 +82,13 @@ describe('Settings Service - Social Links', () => {
 
       const social = service.getSocialSettings();
       expect(social.instagram).toBe('https://www.instagram.com/nima_mk7338/');
-      expect(social.tiktok).toBe('https://www.tiktok.com/@nima53102');
+      expect(social.eitaa).toBe('https://eitaa.com/FreakConfig');
       expect(social.telegram).toBe('https://t.me/FreakConfig');
 
       const raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
       const parsed = JSON.parse(raw!);
       expect(parsed.social.instagram).toBe('https://www.instagram.com/nima_mk7338/');
-      expect(parsed.social.tiktok).toBe('https://www.tiktok.com/@nima53102');
+      expect(parsed.social.eitaa).toBe('https://eitaa.com/FreakConfig');
       expect(parsed.social.telegram).toBe('https://t.me/FreakConfig');
     });
 
@@ -99,7 +99,7 @@ describe('Settings Service - Social Links', () => {
 
       const social = service.getSocialSettings();
       expect(social.instagram).toBe('https://www.instagram.com/updated/');
-      expect(social.tiktok).toBe('https://www.tiktok.com/@nima53102');
+      expect(social.eitaa).toBe('https://eitaa.com/FreakConfig');
       expect(social.telegram).toBe('https://t.me/FreakConfig');
     });
 
@@ -126,7 +126,7 @@ describe('Settings Service - Social Links', () => {
 
       service.updateSocialSettings({
         instagram: 'https://www.instagram.com/changed/',
-        tiktok: 'https://www.tiktok.com/@changed',
+        eitaa: 'https://eitaa.com/changed',
         telegram: 'https://t.me/changed',
       });
 
@@ -135,7 +135,7 @@ describe('Settings Service - Social Links', () => {
 
       const social = service.getSocialSettings();
       expect(social.instagram).toBe('https://www.instagram.com/nima_mk7338/');
-      expect(social.tiktok).toBe('https://www.tiktok.com/@nima53102');
+      expect(social.eitaa).toBe('https://eitaa.com/FreakConfig');
       expect(social.telegram).toBe('https://t.me/FreakConfig');
     });
   });

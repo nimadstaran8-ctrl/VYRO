@@ -33,12 +33,12 @@ describe('Footer Social Links', () => {
   it('renders accessible links for the default social URLs', async () => {
     const html = await renderPublishedFooter({});
     expect(html).toContain('href="https://www.instagram.com/nima_mk7338/"');
-    expect(html).toContain('href="https://www.tiktok.com/@nima53102"');
+    expect(html).toContain('href="https://eitaa.com/FreakConfig"');
     expect(html).toContain('href="https://t.me/FreakConfig"');
     expect(html).toContain('target="_blank"');
     expect(html).toContain('rel="noopener noreferrer"');
     expect(html).toContain('aria-label="Instagram"');
-    expect(html).toContain('aria-label="TikTok"');
+    expect(html).toContain('aria-label="Eitaa"');
     expect(html).toContain('aria-label="Telegram"');
   });
 
@@ -49,18 +49,18 @@ describe('Footer Social Links', () => {
     } }));
     const html = await renderPublishedFooter({
       instagram: 'https://www.instagram.com/updated/',
-      tiktok: 'https://www.tiktok.com/@updated',
+      eitaa: 'https://eitaa.com/updated',
       telegram: '',
     });
     expect(html).toContain('href="https://www.instagram.com/updated/"');
-    expect(html).toContain('href="https://www.tiktok.com/@updated"');
+    expect(html).toContain('href="https://eitaa.com/updated"');
     expect(html).not.toContain('href="https://www.instagram.com/old/"');
     expect(html).not.toContain('href="https://t.me/FreakConfig"');
     expect(html).not.toContain('href="tel:');
   });
 
   it('leaves missing or invalid links inactive', async () => {
-    const html = await renderPublishedFooter({ instagram: '', tiktok: 'not-a-url', telegram: 'ftp://invalid-protocol' });
+    const html = await renderPublishedFooter({ instagram: '', eitaa: 'not-a-url', telegram: 'ftp://invalid-protocol' });
     expect(html).not.toContain('href=""');
     expect(html).not.toContain('href="not-a-url"');
     expect(html).not.toContain('href="ftp://invalid-protocol"');

@@ -58,7 +58,7 @@ export interface PaymentSettings {
  */
 export interface SocialSettings {
   instagram: string;
-  tiktok: string;
+  eitaa: string;
   telegram: string;
   phone: string;
 }
@@ -116,6 +116,12 @@ function getSettingsData(): Settings {
     const data = localStorage.getItem(SETTINGS_STORAGE_KEY);
     if (data) {
       const parsed = JSON.parse(data) as Partial<Settings>;
+      const savedSocial = parsed.social as (Partial<SocialSettings> & { tiktok?: unknown }) | undefined;
+      const migratedEitaa = typeof savedSocial?.eitaa === 'string'
+        ? savedSocial.eitaa
+        : typeof savedSocial?.tiktok === 'string'
+          ? savedSocial.tiktok
+          : DEFAULT_SETTINGS.social.eitaa;
       return {
         store: { ...DEFAULT_SETTINGS.store, ...parsed.store },
         language: { ...DEFAULT_SETTINGS.language, ...parsed.language },
@@ -123,9 +129,10 @@ function getSettingsData(): Settings {
         homepage: { ...DEFAULT_SETTINGS.homepage, ...parsed.homepage },
         payment: { ...DEFAULT_SETTINGS.payment, ...parsed.payment },
         social: {
-          ...DEFAULT_SETTINGS.social,
-          ...parsed.social,
-          phone: typeof parsed.social?.phone === 'string' ? parsed.social.phone : '',
+          instagram: typeof savedSocial?.instagram === 'string' ? savedSocial.instagram : DEFAULT_SETTINGS.social.instagram,
+          eitaa: migratedEitaa,
+          telegram: typeof savedSocial?.telegram === 'string' ? savedSocial.telegram : DEFAULT_SETTINGS.social.telegram,
+          phone: typeof savedSocial?.phone === 'string' ? savedSocial.phone : '',
         },
         aiStylist: { ...DEFAULT_SETTINGS.aiStylist, ...parsed.aiStylist },
       };

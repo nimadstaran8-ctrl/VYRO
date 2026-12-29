@@ -26,9 +26,12 @@ async function requestFooter(options: RequestInit): Promise<SocialSettings> {
   if (response.status === 401) throw new Error('unauthorized');
   if (!response.ok) throw new Error('unavailable');
   const data: Partial<SocialSettings> = await response.json();
+  const legacyEitaa = typeof (data as { tiktok?: unknown }).tiktok === 'string'
+    ? (data as { tiktok: string }).tiktok
+    : undefined;
   return {
     instagram: typeof data.instagram === 'string' ? data.instagram : defaultFooter.instagram,
-    tiktok: typeof data.tiktok === 'string' ? data.tiktok : defaultFooter.tiktok,
+    eitaa: typeof data.eitaa === 'string' ? data.eitaa : legacyEitaa ?? defaultFooter.eitaa,
     telegram: typeof data.telegram === 'string' ? data.telegram : defaultFooter.telegram,
     phone: typeof data.phone === 'string' ? data.phone : defaultFooter.phone,
   };

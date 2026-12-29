@@ -56,7 +56,7 @@ Once the workflow is merged into `main` and the settings above are in place, use
 
 ## Public footer settings
 
-The owner updates the public phone number and Instagram, TikTok, and Telegram links in Admin → Footer & Social Media Settings. The form requires the separate owner password. A blank field disables its link. The VPS stores the settings in `/var/lib/vyro-storefront-phone/footer.json` across releases.
+The owner updates the public phone number and Instagram, Eitaa, and Telegram links in Admin → Footer & Social Media Settings. The form requires the separate owner password. A blank field disables its link. The VPS stores the settings in `/var/lib/vyro-storefront-phone/footer.json` across releases.
 
 On a new Ubuntu VPS, install `deploy/storefront-phone.py` as `/usr/local/lib/vyro/storefront-phone.py`, install `deploy/vyro-storefront-phone.service` in `/etc/systemd/system/`, and enable it with `sudo systemctl enable --now vyro-storefront-phone`. Install `deploy/storefront-phone.nginx` as `/etc/nginx/snippets/vyro-storefront-phone.conf` and include it inside the storefront's Nginx server block. Use LF line endings when copying the files.
 

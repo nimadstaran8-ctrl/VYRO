@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 
 SOCKET = Path("/run/vyro-storefront-phone/http.sock")
 STATE = Path("/var/lib/vyro-storefront-phone/footer.json")
-SOCIAL_LINKS = {"instagram", "tiktok", "telegram"}
+SOCIAL_LINKS = {"instagram", "eitaa", "telegram"}
 
 
 def valid_url(value):
@@ -42,6 +42,8 @@ class PhoneHandler(BaseHTTPRequestHandler):
             data = json.loads(STATE.read_text())
         except FileNotFoundError:
             data = {}
+    if isinstance(data, dict) and "eitaa" not in data and isinstance(data.get("tiktok"), str):
+        data["eitaa"] = data.pop("tiktok")
         self.respond(200, data)
 
     def do_PUT(self):
