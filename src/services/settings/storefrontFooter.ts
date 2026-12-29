@@ -29,9 +29,10 @@ async function requestFooter(options: RequestInit): Promise<SocialSettings> {
   const legacyEitaa = typeof (data as { tiktok?: unknown }).tiktok === 'string'
     ? (data as { tiktok: string }).tiktok
     : undefined;
+  const publishedEitaa = typeof data.eitaa === 'string' ? data.eitaa : legacyEitaa;
   return {
     instagram: typeof data.instagram === 'string' ? data.instagram : defaultFooter.instagram,
-    eitaa: typeof data.eitaa === 'string' ? data.eitaa : legacyEitaa ?? defaultFooter.eitaa,
+    eitaa: publishedEitaa === 'https://eitaa.com/FreakConfig' ? defaultFooter.eitaa : publishedEitaa ?? defaultFooter.eitaa,
     telegram: typeof data.telegram === 'string' ? data.telegram : defaultFooter.telegram,
     phone: typeof data.phone === 'string' ? data.phone : defaultFooter.phone,
   };

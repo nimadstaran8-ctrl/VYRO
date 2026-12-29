@@ -122,6 +122,9 @@ function getSettingsData(): Settings {
         : typeof savedSocial?.tiktok === 'string'
           ? savedSocial.tiktok
           : DEFAULT_SETTINGS.social.eitaa;
+      const eitaa = migratedEitaa === 'https://eitaa.com/FreakConfig'
+        ? DEFAULT_SETTINGS.social.eitaa
+        : migratedEitaa;
       return {
         store: { ...DEFAULT_SETTINGS.store, ...parsed.store },
         language: { ...DEFAULT_SETTINGS.language, ...parsed.language },
@@ -130,7 +133,7 @@ function getSettingsData(): Settings {
         payment: { ...DEFAULT_SETTINGS.payment, ...parsed.payment },
         social: {
           instagram: typeof savedSocial?.instagram === 'string' ? savedSocial.instagram : DEFAULT_SETTINGS.social.instagram,
-          eitaa: migratedEitaa,
+          eitaa,
           telegram: typeof savedSocial?.telegram === 'string' ? savedSocial.telegram : DEFAULT_SETTINGS.social.telegram,
           phone: typeof savedSocial?.phone === 'string' ? savedSocial.phone : '',
         },

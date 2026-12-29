@@ -16,7 +16,7 @@ describe('Settings Service - Social Links', () => {
       const social = service.getSocialSettings();
 
       expect(social.instagram).toBe('https://www.instagram.com/nima_mk7338/');
-      expect(social.eitaa).toBe('https://eitaa.com/FreakConfig');
+      expect(social.eitaa).toBe('https://eitaa.com/joinchat/3213558028Ce109911950');
       expect(social.telegram).toBe('https://t.me/FreakConfig');
     });
 
@@ -47,7 +47,7 @@ describe('Settings Service - Social Links', () => {
       const social = service.getSocialSettings();
 
       expect(social.instagram).toBe('https://www.instagram.com/nima_mk7338/');
-      expect(social.eitaa).toBe('https://eitaa.com/FreakConfig');
+      expect(social.eitaa).toBe('https://eitaa.com/joinchat/3213558028Ce109911950');
       expect(social.telegram).toBe('https://t.me/FreakConfig');
     });
 
@@ -63,7 +63,7 @@ describe('Settings Service - Social Links', () => {
       const social = service.getSocialSettings();
 
       expect(social.instagram).toBe('https://www.instagram.com/nima_mk7338/');
-      expect(social.eitaa).toBe('https://eitaa.com/FreakConfig');
+      expect(social.eitaa).toBe('https://eitaa.com/joinchat/3213558028Ce109911950');
       expect(social.telegram).toBe('https://t.me/FreakConfig');
     });
   });
@@ -74,7 +74,7 @@ describe('Settings Service - Social Links', () => {
 
       const result = service.updateSocialSettings({
         instagram: 'https://www.instagram.com/nima_mk7338/',
-        eitaa: 'https://eitaa.com/FreakConfig',
+        eitaa: 'https://eitaa.com/joinchat/3213558028Ce109911950',
         telegram: 'https://t.me/FreakConfig',
       });
 
@@ -82,13 +82,13 @@ describe('Settings Service - Social Links', () => {
 
       const social = service.getSocialSettings();
       expect(social.instagram).toBe('https://www.instagram.com/nima_mk7338/');
-      expect(social.eitaa).toBe('https://eitaa.com/FreakConfig');
+      expect(social.eitaa).toBe('https://eitaa.com/joinchat/3213558028Ce109911950');
       expect(social.telegram).toBe('https://t.me/FreakConfig');
 
       const raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
       const parsed = JSON.parse(raw!);
       expect(parsed.social.instagram).toBe('https://www.instagram.com/nima_mk7338/');
-      expect(parsed.social.eitaa).toBe('https://eitaa.com/FreakConfig');
+      expect(parsed.social.eitaa).toBe('https://eitaa.com/joinchat/3213558028Ce109911950');
       expect(parsed.social.telegram).toBe('https://t.me/FreakConfig');
     });
 
@@ -99,7 +99,7 @@ describe('Settings Service - Social Links', () => {
 
       const social = service.getSocialSettings();
       expect(social.instagram).toBe('https://www.instagram.com/updated/');
-      expect(social.eitaa).toBe('https://eitaa.com/FreakConfig');
+      expect(social.eitaa).toBe('https://eitaa.com/joinchat/3213558028Ce109911950');
       expect(social.telegram).toBe('https://t.me/FreakConfig');
     });
 
@@ -135,7 +135,7 @@ describe('Settings Service - Social Links', () => {
 
       const social = service.getSocialSettings();
       expect(social.instagram).toBe('https://www.instagram.com/nima_mk7338/');
-      expect(social.eitaa).toBe('https://eitaa.com/FreakConfig');
+      expect(social.eitaa).toBe('https://eitaa.com/joinchat/3213558028Ce109911950');
       expect(social.telegram).toBe('https://t.me/FreakConfig');
     });
   });

@@ -44,6 +44,8 @@ class PhoneHandler(BaseHTTPRequestHandler):
             data = {}
     if isinstance(data, dict) and "eitaa" not in data and isinstance(data.get("tiktok"), str):
         data["eitaa"] = data.pop("tiktok")
+    if isinstance(data, dict) and data.get("eitaa") == "https://eitaa.com/FreakConfig":
+        data["eitaa"] = "https://eitaa.com/joinchat/3213558028Ce109911950"
         self.respond(200, data)
 
     def do_PUT(self):
