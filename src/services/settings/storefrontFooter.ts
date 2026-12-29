@@ -11,14 +11,32 @@ export function readStorefrontFooter(signal?: AbortSignal): Promise<SocialSettin
 export async function saveStorefrontFooter(footer: SocialSettings, password: string): Promise<SocialSettings> {
   if (import.meta.env.PROD && location.protocol !== 'https:') throw new Error('unavailable');
   const credentials = new TextEncoder().encode(`owner:${password}`);
-  return requestFooter({
-    method: 'PUT',
-    headers: {
-      Authorization: `Basic ${btoa(String.fromCharCode(...credentials))}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(footer),
-  });
+  const headers = {
+    Authorization: `Basic ${btoa(String.fromCharCode(...credentials))}`,
+    'Content-Type': 'application/json',
+  };
+
+  try {
+    return await requestFooter({
+      method: 'PUT',
+      headers,
+      body: JSON.stringify(footer),
+    });
+  } catch (error) {
+    // Older VPS releases still validate the former TikTok key. Retry once with
+    // that wire format while the server is being upgraded to the Eitaa schema.
+    if (!(error instanceof Error) || error.message !== 'unavailable') throw error;
+    return requestFooter({
+      method: 'PUT',
+      headers,
+      body: JSON.stringify({
+        instagram: footer.instagram,
+        tiktok: footer.eitaa,
+        telegram: footer.telegram,
+        phone: footer.phone,
+      }),
+    });
+  }
 }
 
 async function requestFooter(options: RequestInit): Promise<SocialSettings> {
