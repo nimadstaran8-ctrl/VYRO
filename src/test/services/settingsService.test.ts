@@ -167,4 +167,23 @@ describe('Settings Service - Social Links', () => {
       expect(aiStylist.weights.colorMatch).toBe(DEFAULT_AI_STYLIST_SETTINGS.weights.colorMatch);
     });
   });
+
+  describe('site name settings', () => {
+    it('returns the default site name and persists a custom name', async () => {
+      const service = await import('../../services/settings/settingsService');
+
+      expect(service.getSiteName()).toBe('VYRO');
+      expect(service.updateStoreSettings({ storeName: '  کلاه‌خانه  ' }).success).toBe(true);
+      expect(service.getSiteName()).toBe('کلاه‌خانه');
+      expect(JSON.parse(localStorage.getItem(SETTINGS_STORAGE_KEY)!).store.storeName).toBe('کلاه‌خانه');
+    });
+
+    it('rejects an empty site name without overwriting the saved value', async () => {
+      const service = await import('../../services/settings/settingsService');
+
+      expect(service.updateStoreSettings({ storeName: 'My Shop' }).success).toBe(true);
+      expect(service.updateStoreSettings({ storeName: '   ' }).success).toBe(false);
+      expect(service.getSiteName()).toBe('My Shop');
+    });
+  });
 });

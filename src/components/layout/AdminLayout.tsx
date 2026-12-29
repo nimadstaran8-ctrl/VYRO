@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, Outlet } from 'react-router-dom';
 import { ROUTES } from '../../constants/routes';
 import { useLanguageStore } from '../../stores/languageStore';
 import { t, type Language } from '../../lib/i18n';
 import { cn } from '../../lib/utils';
 import { logoutAdmin, getAdminSession } from '../../features/admin/services/adminAuth';
+import { getSiteName, SETTINGS_UPDATED_EVENT } from '../../services/settings';
 import {
   LayoutDashboard,
   Package,
@@ -48,7 +49,18 @@ export function AdminLayout() {
   const lang = useLanguageStore((state) => state.language);
   const language = lang as Language;
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [siteName, setSiteName] = useState(getSiteName);
   const session = getAdminSession();
+
+  useEffect(() => {
+    const refreshSiteName = () => setSiteName(getSiteName());
+    window.addEventListener(SETTINGS_UPDATED_EVENT, refreshSiteName);
+    window.addEventListener('storage', refreshSiteName);
+    return () => {
+      window.removeEventListener(SETTINGS_UPDATED_EVENT, refreshSiteName);
+      window.removeEventListener('storage', refreshSiteName);
+    };
+  }, []);
 
   const isActive = (path: string) => {
     if (path === ROUTES.ADMIN) {
@@ -94,7 +106,7 @@ export function AdminLayout() {
             className="flex items-center gap-2"
             onClick={closeSidebar}
           >
-            <span className="text-xl font-bold text-primary">VYRO</span>
+            <span className="text-xl font-bold text-primary">{siteName}</span>
             <span className="rounded bg-primary/10 px-2 py-0.5 text-xs font-medium text-text-secondary">
               {language === 'fa' ? 'مدیریت' : 'Admin'}
             </span>

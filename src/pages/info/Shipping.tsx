@@ -1,4 +1,5 @@
 import { SEO } from '../../components/ui/SEO';
+import { getSiteName } from '../../services/settings';
 import { useLanguageStore } from '../../stores/languageStore';
 import { t } from '../../lib/i18n';
 import { ORGANIZATION_ID, SHIPPING_POLICY_ID, SITE_ORIGIN } from '../../constants/seo';
@@ -24,7 +25,7 @@ export function Shipping() {
           '@context': 'https://schema.org',
           '@type': 'OnlineStore',
           '@id': ORGANIZATION_ID,
-          name: 'VYRO',
+          name: getSiteName(),
           url: SITE_ORIGIN + '/',
           hasShippingService: {
             '@type': 'ShippingService',

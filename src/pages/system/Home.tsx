@@ -7,10 +7,12 @@ import { useLanguageStore } from '../../stores/languageStore';
 import { t } from '../../lib/i18n';
 import { DEFAULT_SOCIAL_IMAGE } from '../../constants/seo';
 import { ROUTES } from '../../constants/routes';
+import { getSiteName } from '../../services/settings';
 
 export function Home() {
   const featured = getFeaturedProducts(4);
   const language = useLanguageStore((state) => state.language);
+  const siteName = getSiteName();
 
   const heroText = language === 'fa' 
     ? { title: 'استایل خود را پیدا کن', subtitle: 'کلاه و عینک‌هایی طراحی شده برای استایل شما' }
@@ -18,7 +20,7 @@ export function Home() {
 
   const styleAssistantText = language === 'fa'
     ? { label: 'مشاور استایل', title: 'چه عینکی به فرم صورتم میاد؟', description: 'فرم صورتت رو انتخاب کن و فریم‌های موجودی که بهت میاد رو ببین.', action: 'پیدا کردن فریم' }
-    : { label: 'Style assistant', title: 'Which glasses suit my face shape?', description: 'Choose your face shape to discover frames available from VYRO.', action: 'Find my frames' };
+    : { label: 'Style assistant', title: 'Which glasses suit my face shape?', description: `Choose your face shape to discover frames available from ${siteName}.`, action: 'Find my frames' };
 
   return (
     <>
@@ -51,7 +53,7 @@ export function Home() {
 
         <div className="relative z-10 mx-auto max-w-5xl px-4 py-32 text-center sm:px-6 lg:px-8">
           <p className="mb-3 text-sm font-semibold tracking-widest text-white">
-            {language === 'fa' && 'وایرو '}<bdi lang="en">VYRO</bdi>
+            <bdi lang={language}>{siteName}</bdi>
           </p>
           <h1
             className="text-5xl font-semibold uppercase tracking-tight text-white sm:text-7xl md:text-8xl"

@@ -6,6 +6,7 @@ import { Input } from '../../components/ui/Input';
 import { useLanguageStore } from '../../stores/languageStore';
 import type { Language } from '../../lib/i18n';
 import { loginAdmin, isAdminAuthenticated } from '../../features/admin/services/adminAuth';
+import { getSiteName } from '../../services/settings';
 
 interface FormErrors {
   username?: string;
@@ -32,7 +33,7 @@ export function AdminLogin() {
 
   const content = {
     title: language === 'fa' ? 'ورود به پنل مدیریت' : 'Admin Login',
-    subtitle: language === 'fa' ? 'وایرو' : 'VYRO',
+    subtitle: getSiteName(),
     username: language === 'fa' ? 'نام کاربری' : 'Username',
     password: language === 'fa' ? 'رمز عبور' : 'Password',
     login: language === 'fa' ? 'ورود' : 'Sign In',
@@ -77,7 +78,7 @@ export function AdminLogin() {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
-          <span className="text-3xl font-bold tracking-tight text-primary">VYRO</span>
+          <span className="text-3xl font-bold tracking-tight text-primary">{content.subtitle}</span>
           <h1 className="mt-4 text-xl font-semibold text-primary">{content.title}</h1>
         </div>
 

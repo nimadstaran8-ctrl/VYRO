@@ -9,6 +9,7 @@ import { getShoppingReason, recommendForShoppingRequest } from '../../features/s
 import { t } from '../../lib/i18n';
 import { getProducts } from '../../services/catalog/productService';
 import { useLanguageStore } from '../../stores/languageStore';
+import { getSiteName } from '../../services/settings';
 
 const copy = {
   fa: {
@@ -35,9 +36,13 @@ const copy = {
 
 export function ShoppingAssistant() {
   const language = useLanguageStore((state) => state.language);
+  const siteName = getSiteName();
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<ReturnType<typeof recommendForShoppingRequest>>();
-  const labels = copy[language];
+  const labels = {
+    ...copy[language],
+    description: copy[language].description.replaceAll('VYRO', siteName).replaceAll('وایرو', siteName),
+  };
   const title = t('nav.shoppingAssistant', language);
 
   function recommend(request: string) {

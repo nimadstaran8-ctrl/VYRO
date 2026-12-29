@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import { useLanguageStore } from '../../stores/languageStore';
 import { t } from '../../lib/i18n';
-import { normalizeFooterPhone } from '../../services/settings';
+import { getSiteName, normalizeFooterPhone, SETTINGS_UPDATED_EVENT } from '../../services/settings';
 import { readStorefrontFooter } from '../../services/settings/storefrontFooter';
 
 const footerLinks = (lang: string) => [
@@ -69,6 +69,7 @@ export function Footer() {
   const language = useLanguageStore((state) => state.language);
   const links = footerLinks(language);
   const [social, setSocial] = useState({ instagram: '', tiktok: '', telegram: '', phone: '' });
+  const [siteName, setSiteName] = useState(getSiteName);
 
   useEffect(() => {
     let request: AbortController | undefined;
@@ -86,10 +87,15 @@ export function Footer() {
     refreshFooter();
     document.addEventListener('visibilitychange', refreshFooter);
     window.addEventListener('pageshow', refreshFooter);
+    const refreshSiteName = () => setSiteName(getSiteName());
+    window.addEventListener(SETTINGS_UPDATED_EVENT, refreshSiteName);
+    window.addEventListener('storage', refreshSiteName);
     return () => {
       request?.abort();
       document.removeEventListener('visibilitychange', refreshFooter);
       window.removeEventListener('pageshow', refreshFooter);
+      window.removeEventListener(SETTINGS_UPDATED_EVENT, refreshSiteName);
+      window.removeEventListener('storage', refreshSiteName);
     };
   }, []);
 
@@ -102,7 +108,7 @@ export function Footer() {
               to="/"
               className="inline-block rounded-sm text-3xl font-bold tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary dark:focus-visible:ring-offset-surface"
             >
-              VYRO
+              {siteName}
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-white/70">
               {language === 'fa'
@@ -166,7 +172,7 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-center sm:flex-row sm:text-left">
           <p className="text-xs text-white/50">
-            &copy; {new Date().getFullYear()} VYRO. {language === 'fa' ? 'تمام حقوق محفوظ است.' : 'All rights reserved.'}
+            &copy; {new Date().getFullYear()} {siteName}. {language === 'fa' ? 'تمام حقوق محفوظ است.' : 'All rights reserved.'}
           </p>
           <p className="text-xs text-white/70">{language === 'fa' ? 'سازنده: نیمادستاران' : 'Creator: Nima Dastaran'}</p>
         </div>

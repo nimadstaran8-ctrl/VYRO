@@ -4,6 +4,7 @@ import { useParams, useNavigate, useHref, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ShoppingBag, Zap } from 'lucide-react';
 import { SEO } from '../../components/ui/SEO';
+import { getSiteName } from '../../services/settings';
 import { Button } from '../../components/ui/Button';
 import { ProductGallery } from '../../components/product/ProductGallery';
 import { ColorOptions } from '../../components/product/ColorOptions';
@@ -110,7 +111,7 @@ export function ProductDetails() {
           '@type': 'Product',
           name,
           sku: product.id,
-          brand: { '@type': 'Brand', name: 'VYRO' },
+          brand: { '@type': 'Brand', name: getSiteName() },
           description: product.description,
           image: publicImageUrl(image),
           url: productUrl,
@@ -120,7 +121,7 @@ export function ProductDetails() {
             price,
             priceCurrency: language === 'fa' ? 'IRR' : 'USD',
             availability: inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-            seller: { '@type': 'OnlineStore', '@id': ORGANIZATION_ID, name: 'VYRO' },
+            seller: { '@type': 'OnlineStore', '@id': ORGANIZATION_ID, name: getSiteName() },
             hasMerchantReturnPolicy: { '@id': RETURN_POLICY_ID },
             shippingDetails: {
               '@type': 'OfferShippingDetails',

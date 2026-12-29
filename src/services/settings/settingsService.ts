@@ -4,6 +4,7 @@ import type { AIStylistSettings } from '../../features/style-finder/types';
 import { DEFAULT_AI_STYLIST_SETTINGS } from '../../features/style-finder/types';
 
 const SETTINGS_STORAGE_KEY = 'vyro_settings';
+export const SETTINGS_UPDATED_EVENT = 'vyro:settings-updated';
 
 export interface StoreSettings {
   storeName: string;
@@ -139,6 +140,9 @@ function getSettingsData(): Settings {
 function setSettingsData(settings: Settings): void {
   try {
     localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent(SETTINGS_UPDATED_EVENT));
+    }
   } catch (error) {
     throw new Error(
       error instanceof Error ? error.message : 'Failed to write settings to storage'
@@ -154,10 +158,17 @@ export function getStoreSettings(): StoreSettings {
   return getSettingsData().store;
 }
 
+export function getSiteName(): string {
+  const storeName = getStoreSettings().storeName;
+  return typeof storeName === 'string' && storeName.trim() ? storeName.trim() : 'VYRO';
+}
+
 export function updateStoreSettings(updates: Partial<StoreSettings>): { success: boolean; error?: string } {
   try {
     const settings = getSettingsData();
-    settings.store = { ...settings.store, ...updates };
+    const storeName = updates.storeName === undefined ? settings.store.storeName : updates.storeName.trim();
+    if (!storeName) return { success: false, error: 'Store name is required' };
+    settings.store = { ...settings.store, ...updates, storeName };
     setSettingsData(settings);
     logActivity({ type: 'settings-updated', detail: { section: 'store' } });
     return { success: true };
