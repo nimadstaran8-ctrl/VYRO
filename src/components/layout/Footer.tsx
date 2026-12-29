@@ -124,7 +124,7 @@ export function Footer() {
                   <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
                 </svg>
               </SocialLink>
-              <SocialLink url={social.eitaa} label="Eitaa" className="bg-[#168de2] text-white">
+              <SocialLink url={social.eitaa} label="Eitaa" className="bg-[#f58220] text-white">
                 <EitaaIcon />
               </SocialLink>
               <SocialLink url={social.telegram} label="Telegram" className="bg-[#229ed9] text-white">

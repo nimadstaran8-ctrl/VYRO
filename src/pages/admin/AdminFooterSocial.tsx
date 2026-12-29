@@ -69,7 +69,7 @@ export function AdminFooterSocial() {
       key: 'eitaa',
       label: language === 'fa' ? 'ایتا' : 'Eitaa',
       icon: <EitaaIcon />,
-      color: 'bg-[#168de2] text-white',
+      color: 'bg-[#f58220] text-white',
     },
     {
       key: 'telegram',
